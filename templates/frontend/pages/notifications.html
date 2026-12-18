@@ -1,0 +1,296 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+
+{% block title %}
+Notifications | BloodLink
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/communications.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="container communication-page py-5">
+
+    <div class="communication-heading mb-4">
+
+        <div>
+            <p class="text-danger fw-semibold mb-1">
+                BLOODLINK COMMUNICATIONS
+            </p>
+
+            <h1>Notification Center</h1>
+
+            <p class="text-secondary">
+                Stay informed about blood requests,
+                donor responses and account updates.
+            </p>
+        </div>
+
+        <button id="markAllRead"
+                type="button"
+                class="btn btn-outline-danger"
+                hidden>
+            <i class="bi bi-check2-all"></i>
+            Mark all as read
+        </button>
+
+    </div>
+
+    <div id="communicationMessage"
+         role="alert"
+         hidden></div>
+
+    <div id="communicationLoading"
+         class="text-center py-5"
+         role="status">
+
+        <div class="spinner-border text-danger"></div>
+
+        <p>Loading notifications...</p>
+
+    </div>
+
+    <div id="communicationContent" hidden>
+
+        <div class="communication-stat mb-4">
+
+            <div class="communication-icon">
+                <i class="bi bi-bell-fill"></i>
+            </div>
+
+            <div>
+                <span class="text-secondary">
+                    Unread notifications
+                </span>
+
+                <strong id="unreadNotificationCount"
+                        class="d-block fs-2">
+                    —
+                </strong>
+            </div>
+
+        </div>
+
+        <article class="communication-panel">
+
+            <form id="notificationFilters"
+                  class="row g-3 mb-4">
+
+                <div class="col-md-5">
+
+                    <label for="notificationCategory"
+                           class="form-label">
+                        Category
+                    </label>
+
+                    <select id="notificationCategory"
+                            class="form-select"></select>
+
+                </div>
+
+                <div class="col-md-5">
+
+                    <label for="notificationReadFilter"
+                           class="form-label">
+                        Read status
+                    </label>
+
+                    <select id="notificationReadFilter"
+                            class="form-select">
+
+                        <option value="">
+                            All notifications
+                        </option>
+
+                        <option value="false">
+                            Unread
+                        </option>
+
+                        <option value="true">
+                            Read
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-2 d-flex align-items-end">
+
+                    <button class="btn btn-danger w-100"
+                            type="submit">
+                        Apply
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div id="notificationRecords"
+                 class="communication-list"></div>
+
+            <div id="communicationEmpty"
+                 class="communication-empty"
+                 hidden>
+
+                <i class="bi bi-bell-slash"></i>
+
+                <h2 class="h5 mt-3">
+                    No notifications found
+                </h2>
+
+                <p>
+                    New notifications will appear here.
+                </p>
+
+            </div>
+
+            <div id="communicationPagination"
+                 class="communication-pagination"></div>
+
+        </article>
+
+    </div>
+
+    <!-- Notification detail modal -->
+
+    <div id="notificationModal"
+         class="modal fade"
+         tabindex="-1"
+         aria-labelledby="notificationDetailTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h2 id="notificationDetailTitle"
+                        class="modal-title h5">
+                        Notification details
+                    </h2>
+
+                    <button class="btn-close"
+                            type="button"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <p id="notificationDetailCategory"
+                       class="text-secondary small"></p>
+
+                    <p id="notificationDetailMessage"
+                       class="communication-description"></p>
+
+                    <p id="notificationDetailDate"
+                       class="small text-secondary"></p>
+
+                    <a id="notificationRequestLink"
+                       class="btn btn-outline-danger"
+                       hidden>
+                        View blood request
+                    </a>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Close
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Delete confirmation modal -->
+
+    <div id="deleteNotificationModal"
+         class="modal fade"
+         tabindex="-1"
+         aria-labelledby="deleteNotificationTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h2 id="deleteNotificationTitle"
+                        class="modal-title h5">
+                        Delete notification
+                    </h2>
+
+                    <button class="btn-close"
+                            type="button"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <p>
+                        Are you sure you want to delete
+                        this notification?
+                    </p>
+
+                    <p id="deleteNotificationName"
+                       class="fw-semibold"></p>
+
+                    <p class="small text-secondary">
+                        This does not delete the associated
+                        blood request or donation.
+                    </p>
+
+                    <div id="deleteNotificationError"
+                         class="alert alert-danger"
+                         role="alert"
+                         hidden></div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                    <button id="confirmDeleteNotification"
+                            type="button"
+                            class="btn btn-danger">
+                        Delete
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script type="module"
+        src="{% static 'js/modules/notifications.js' %}">
+</script>
+{% endblock %}

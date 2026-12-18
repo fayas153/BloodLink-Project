@@ -1,0 +1,343 @@
+
+{% extends 'frontend/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | BloodLink{% endblock %}
+
+{% block page_name %}dashboard{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/dashboard.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<div id="pageLoading"
+     class="text-center py-5">
+
+    <div class="spinner-border text-danger"
+         role="status">
+    </div>
+
+    <p class="mt-3">
+
+        Loading your dashboard...
+
+    </p>
+
+</div>
+
+<div id="protectedContent" hidden>
+
+    <div class="dashboard-layout">
+
+        {% include 'frontend/includes/dashboard_sidebar.html' %}
+
+        <main class="dashboard-main">
+
+            <!-- TOPBAR -->
+
+            <header class="dashboard-topbar">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <button id="sidebarToggle"
+                            type="button"
+                            class="btn btn-outline-secondary d-lg-none"
+                            aria-controls="dashboardSidebar"
+                            aria-expanded="false"
+                            aria-label="Open dashboard navigation">
+
+                        <i class="bi bi-list"></i>
+
+                    </button>
+
+                    <div>
+
+                        <small class="text-secondary">
+
+                            BLOODLINK / OVERVIEW
+
+                        </small>
+
+                        <h2 id="dashboardTitle"
+                            class="dashboard-title">
+
+                            Dashboard
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <button id="notificationShortcut"
+                        type="button"
+                        class="notification-button"
+                        aria-label="View recent notifications">
+
+                    <i class="bi bi-bell"></i>
+
+                    <span id="notificationCount"
+                          class="notification-count">
+
+                        —
+
+                    </span>
+
+                </button>
+
+            </header>
+
+            <div class="dashboard-content">
+
+                <div id="dashboardMessage"
+                     role="alert"
+                     hidden>
+                </div>
+
+                <!-- WELCOME BANNER -->
+
+                <section id="dashboardOverview"
+                         class="dashboard-welcome">
+
+                    <div>
+
+                        <span class="welcome-label">
+
+                            YOUR BLOODLINK WORKSPACE
+
+                        </span>
+
+                        <h1>
+
+                            Welcome,
+
+                            <span id="dashboardUsername"></span>
+
+                        </h1>
+
+                        <p id="dashboardDescription"></p>
+
+                        <div class="d-flex gap-2 flex-wrap">
+
+                            <span id="dashboardRole"
+                                  class="welcome-badge">
+                            </span>
+
+                            <span id="dashboardVerification"
+                                  class="welcome-badge">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <i class="bi bi-heart-pulse welcome-icon"></i>
+
+                </section>
+
+                <!-- ACCOUNT STATUS -->
+
+                <section id="verificationNotice"
+                         class="alert alert-warning mt-4"
+                         hidden>
+
+                    <i class="bi bi-shield-exclamation me-2"></i>
+
+                    <span id="verificationMessage"></span>
+
+                </section>
+
+                <!-- STATISTICS -->
+
+                <section class="mt-4">
+
+                    <div class="section-heading">
+
+                        <h3>Overview</h3>
+
+                        <button id="refreshDashboard"
+                                class="btn btn-sm btn-outline-danger"
+                                type="button">
+
+                            <i class="bi bi-arrow-clockwise"></i>
+
+                            Refresh
+
+                        </button>
+
+                    </div>
+
+                    <div id="dashboardStats"
+                         class="dashboard-stats"
+                         aria-live="polite">
+
+                    </div>
+
+                </section>
+
+                <!-- QUICK ACTIONS -->
+
+                <section class="dashboard-panel mt-4">
+
+                    <h3>Quick Actions</h3>
+
+                    <div id="quickActions"
+                         class="quick-actions">
+
+                    </div>
+
+                </section>
+
+                <!-- ROLE PROFILE -->
+
+                <section id="roleProfileSection"
+                         class="dashboard-panel mt-4"
+                         hidden>
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <h3 id="roleProfileTitle">
+
+                                Role Profile
+
+                            </h3>
+
+                            <p id="roleProfileStatus"
+                               class="text-secondary mb-0">
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div id="roleProfileMessage"
+                         role="alert"
+                         hidden>
+                    </div>
+
+                    <div id="roleProfileLoading"
+                         class="text-secondary py-3">
+
+                        Loading profile...
+
+                    </div>
+
+                    <form id="roleProfileForm" hidden>
+
+                        <div id="roleProfileFields"
+                             class="row g-3">
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-danger mt-4">
+
+                            Save Profile
+
+                        </button>
+
+                    </form>
+
+                    <div id="donorAvailabilitySection"
+                         class="border-top mt-4 pt-4"
+                         hidden>
+
+                        <h5>Donation Availability</h5>
+
+                        <div class="form-check form-switch">
+
+                            <input id="donorAvailability"
+                                   class="form-check-input"
+                                   type="checkbox"
+                                   role="switch">
+
+                            <label class="form-check-label"
+                                   for="donorAvailability">
+
+                                Available for donation
+
+                            </label>
+
+                        </div>
+
+                        <p class="small text-secondary mt-2">
+
+                            Availability does not establish medical
+                            eligibility. Screening by healthcare
+                            professionals is required.
+
+                        </p>
+
+                        <button id="saveAvailability"
+                                type="button"
+                                class="btn btn-outline-danger">
+
+                            Update Availability
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- RECENT ACTIVITY -->
+
+                <div class="dashboard-activity-grid mt-4">
+
+                    <section id="recentActivity"
+                             class="dashboard-panel">
+
+                        <h3 id="activityTitle">
+
+                            Recent Activity
+
+                        </h3>
+
+                        <div id="activityList"
+                             aria-live="polite">
+
+                            <p class="text-secondary">
+
+                                Loading activity...
+
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                    <section id="recentNotifications"
+                             class="dashboard-panel">
+
+                        <h3>Recent Notifications</h3>
+
+                        <div id="notificationList"
+                             aria-live="polite">
+
+                            <p class="text-secondary">
+
+                                Loading notifications...
+
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,219 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+
+{% block title %}
+Request Fulfillment | BloodLink
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/donations.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section id="fulfillmentPage"
+         data-request-uuid="{{ request_uuid }}"
+         class="container donation-page py-5">
+
+    <h1>Blood Request Fulfillment</h1>
+
+    <p class="text-secondary">
+        Track verified blood release and remaining units.
+    </p>
+
+    <div id="donationMessage"
+         role="alert"
+         hidden></div>
+
+    <div id="donationLoading"
+         class="text-center py-4"
+         role="status">
+        <div class="spinner-border text-danger"></div>
+        <p>Loading fulfillment details...</p>
+    </div>
+
+    <div id="donationContent" hidden>
+
+        <article class="donation-panel mb-4">
+
+            <div class="d-flex flex-wrap
+                        justify-content-between gap-3">
+
+                <div>
+                    <h2 id="requestBloodGroup"
+                        class="h4"></h2>
+
+                    <p id="requestInstitution"
+                       class="text-secondary"></p>
+                </div>
+
+                <div id="requestStatus"></div>
+
+            </div>
+
+            <div class="donation-stats mb-4">
+
+                <article class="donation-stat">
+                    <span>Required units</span>
+                    <strong id="requiredUnits">—</strong>
+                </article>
+
+                <article class="donation-stat">
+                    <span>Fulfilled units</span>
+                    <strong id="fulfilledUnits">—</strong>
+                </article>
+
+                <article class="donation-stat">
+                    <span>Remaining units</span>
+                    <strong id="remainingUnits">—</strong>
+                </article>
+
+            </div>
+
+            <div class="d-flex justify-content-between mb-2">
+                <span>Fulfillment progress</span>
+                <strong id="fulfillmentPercentage">—</strong>
+            </div>
+
+            <div class="progress"
+                 style="height: 16px;">
+
+                <div id="fulfillmentProgress"
+                     class="progress-bar bg-success"
+                     role="progressbar"
+                     aria-label="Fulfillment progress"
+                     aria-valuemin="0"
+                     aria-valuemax="100"
+                     aria-valuenow="0"
+                     style="width: 0%">
+                </div>
+
+            </div>
+
+            <div id="requestCompleted"
+                 class="alert alert-success mt-3 mb-0"
+                 hidden>
+                All required units have been fulfilled.
+                This request is completed.
+            </div>
+
+        </article>
+
+        <article id="fulfillmentManagement"
+                 class="donation-panel mb-4"
+                 hidden>
+
+            <h2 class="h5 mb-3">
+                Record verified fulfillment
+            </h2>
+
+            <form id="fulfillmentForm">
+
+                <div class="mb-3">
+
+                    <label for="fulfillmentDonation"
+                           class="form-label">
+                        Verified donation
+                    </label>
+
+                    <select id="fulfillmentDonation"
+                            class="form-select"
+                            required></select>
+
+                    <p id="fulfillmentDonationInfo"
+                       class="small text-secondary mt-2">
+                    </p>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label for="fulfillmentUnits"
+                           class="form-label">
+                        Units released
+                    </label>
+
+                    <input id="fulfillmentUnits"
+                           class="form-control"
+                           type="number"
+                           min="1"
+                           step="1"
+                           required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label for="fulfillmentRemarks"
+                           class="form-label">
+                        Remarks
+                    </label>
+
+                    <textarea id="fulfillmentRemarks"
+                              class="form-control"
+                              maxlength="500"
+                              rows="3"></textarea>
+
+                </div>
+
+                <div class="form-check mb-3">
+
+                    <input id="bloodReleaseConfirmed"
+                           type="checkbox"
+                           class="form-check-input"
+                           required>
+
+                    <label for="bloodReleaseConfirmed"
+                           class="form-check-label">
+                        I confirm that qualified healthcare
+                        personnel have verified and authorized
+                        the release of these blood units.
+                    </label>
+
+                </div>
+
+                <button id="submitFulfillment"
+                        type="submit"
+                        class="btn btn-danger">
+                    Record fulfillment
+                </button>
+
+            </form>
+
+            <div id="noEligibleDonations"
+                 class="alert alert-info mt-3"
+                 hidden>
+                No unused verified donations are currently
+                available for this request.
+            </div>
+
+        </article>
+
+        <article class="donation-panel">
+
+            <h2 class="h5 mb-3">
+                Verified fulfillment records
+            </h2>
+
+            <div id="fulfillmentRecords"></div>
+
+            <div id="fulfillmentEmpty"
+                 class="donation-empty"
+                 hidden>
+                No fulfillment records available.
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script type="module"
+        src="{% static 'js/modules/fulfillment.js' %}">
+</script>
+{% endblock %}

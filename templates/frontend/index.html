@@ -1,0 +1,710 @@
+{% extends 'frontend/base.html' %}
+
+
+{% block title %}
+BloodLink | Connecting Donors, Saving Lives
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- HERO SECTION -->
+
+<section class="hero-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-7">
+
+                <span class="hero-label">
+
+                    <i class="bi bi-heart-pulse"></i>
+
+                    Connecting Donors, Saving Lives
+
+                </span>
+
+                <h1 class="hero-title">
+
+                    Every drop can
+
+                    <span>make a difference.</span>
+
+                </h1>
+
+                <p class="hero-description">
+
+                    BloodLink connects blood donors,
+                    patients, hospitals and blood banks
+                    through an intelligent and secure
+                    blood donation coordination platform.
+
+                </p>
+
+                <div class="d-flex flex-wrap gap-3">
+
+                    <a href="{% url 'frontend:login' %}"
+                       class="btn btn-danger btn-lg">
+
+                        <i class="bi bi-droplet"></i>
+
+                        Request Blood
+
+                    </a>
+
+                    <a href="{% url 'frontend:register' %}?role=Donor"
+                       class="btn btn-outline-danger btn-lg">
+
+                        Become a Donor
+
+                    </a>
+
+                </div>
+
+                <div class="hero-trust mt-4">
+
+                    <span>
+
+                        <i class="bi bi-shield-check"></i>
+
+                        Verified institutions
+
+                    </span>
+
+                    <span>
+
+                        <i class="bi bi-lock"></i>
+
+                        Privacy focused
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-5">
+
+                <div class="hero-visual">
+
+                    <div class="blood-symbol">
+
+                        <i class="bi bi-droplet-fill"></i>
+
+                    </div>
+
+                    <div class="floating-card card-one">
+
+                        <i class="bi bi-heart-pulse"></i>
+
+                        <div>
+
+                            <strong>Emergency Support</strong>
+
+                            <small>
+                                Blood request coordination
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="floating-card card-two">
+
+                        <i class="bi bi-people"></i>
+
+                        <div>
+
+                            <strong>Smart Matching</strong>
+
+                            <small>
+                                Connect with nearby donors
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ABOUT SECTION -->
+
+<section id="about" class="section-padding">
+
+    <div class="container text-center">
+
+        <span class="section-label">
+
+            ABOUT BLOODLINK
+
+        </span>
+
+        <h2 class="section-title">
+
+            Technology with a purpose
+
+        </h2>
+
+        <p class="section-description">
+
+            BloodLink simplifies blood donation coordination,
+            improves access to available blood stock and helps
+            verified institutions connect with willing donors.
+
+        </p>
+
+        <div class="row g-4 mt-4">
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <i class="bi bi-people-fill"></i>
+
+                    <h4>Connected Community</h4>
+
+                    <p>
+
+                        Bringing donors, requesters and
+                        healthcare institutions together.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <i class="bi bi-hospital"></i>
+
+                    <h4>Verified Institutions</h4>
+
+                    <p>
+
+                        Supporting verified hospitals
+                        and blood bank accounts.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <i class="bi bi-shield-check"></i>
+
+                    <h4>Secure Coordination</h4>
+
+                    <p>
+
+                        Role-based access and protected
+                        personal information.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- FEATURES SECTION -->
+
+<section id="features"
+         class="section-padding bg-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-label">
+
+                PLATFORM FEATURES
+
+            </span>
+
+            <h2 class="section-title">
+
+                Everything connected in one place
+
+            </h2>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <i class="bi bi-geo-alt"></i>
+
+                    <h4>Smart Donor Search</h4>
+
+                    <p>
+
+                        Find matching available donors
+                        using blood group and distance.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <i class="bi bi-stars"></i>
+
+                    <h4>AI Coordination</h4>
+
+                    <p>
+
+                        Gemini-assisted donor prioritization
+                        with professional verification.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <i class="bi bi-box-seam"></i>
+
+                    <h4>Blood Inventory</h4>
+
+                    <p>
+
+                        Search reported blood stock
+                        across verified institutions.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <i class="bi bi-clock-history"></i>
+
+                    <h4>Request Tracking</h4>
+
+                    <p>
+
+                        Follow blood requests from
+                        submission to fulfillment.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <i class="bi bi-bell"></i>
+
+                    <h4>Notifications</h4>
+
+                    <p>
+
+                        Receive relevant request updates
+                        and emergency alerts.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <i class="bi bi-bar-chart"></i>
+
+                    <h4>Analytics</h4>
+
+                    <p>
+
+                        Administrative statistics and
+                        blood donation activity insights.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- HOW IT WORKS -->
+
+<section id="how-it-works"
+         class="section-padding">
+
+    <div class="container text-center">
+
+        <span class="section-label">
+
+            HOW IT WORKS
+
+        </span>
+
+        <h2 class="section-title">
+
+            Three steps to get started
+
+        </h2>
+
+
+        <div class="row g-4 mt-4">
+
+            <div class="col-md-4">
+
+                <div class="step-number">01</div>
+
+                <h4>Create an Account</h4>
+
+                <p>
+
+                    Register using the appropriate role.
+
+                </p>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="step-number">02</div>
+
+                <h4>Complete Your Profile</h4>
+
+                <p>
+
+                    Provide the required information
+                    and obtain verification where needed.
+
+                </p>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="step-number">03</div>
+
+                <h4>Connect and Coordinate</h4>
+
+                <p>
+
+                    Access the services available
+                    for your account.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- PLATFORM WORKFLOW SECTION -->
+
+<section class="section-padding bg-light"
+         id="platform-workflow">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="text-danger fw-semibold">
+
+                CONNECT. COORDINATE. DONATE.
+
+            </span>
+
+            <h2 class="fw-bold mt-2">
+
+                One Platform. Five Connected Roles.
+
+            </h2>
+
+            <p class="text-secondary">
+
+                Bringing donors, patients and healthcare
+                institutions together through coordinated
+                blood request management.
+
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <!-- DONOR ROLE -->
+
+            <div class="col-md-6 col-xl">
+
+                <article class="bl-panel h-100">
+
+                    <i class="bi bi-person-heart
+                              text-danger fs-2"
+                       aria-hidden="true"></i>
+
+                    <h3 class="h5 mt-3">
+
+                        Donors
+
+                    </h3>
+
+                    <p class="text-secondary">
+
+                        Manage availability, respond to
+                        requests and track verified donations.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- REQUESTER ROLE -->
+
+            <div class="col-md-6 col-xl">
+
+                <article class="bl-panel h-100">
+
+                    <i class="bi bi-clipboard-pulse
+                              text-danger fs-2"
+                       aria-hidden="true"></i>
+
+                    <h3 class="h5 mt-3">
+
+                        Requesters
+
+                    </h3>
+
+                    <p class="text-secondary">
+
+                        Submit blood requests and monitor
+                        their coordination progress.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- HOSPITAL ROLE -->
+
+            <div class="col-md-6 col-xl">
+
+                <article class="bl-panel h-100">
+
+                    <i class="bi bi-hospital
+                              text-danger fs-2"
+                       aria-hidden="true"></i>
+
+                    <h3 class="h5 mt-3">
+
+                        Hospitals
+
+                    </h3>
+
+                    <p class="text-secondary">
+
+                        Coordinate requests, donations
+                        and verified blood fulfillment.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- BLOOD BANK ROLE -->
+
+            <div class="col-md-6 col-xl">
+
+                <article class="bl-panel h-100">
+
+                    <i class="bi bi-droplet-half
+                              text-danger fs-2"
+                       aria-hidden="true"></i>
+
+                    <h3 class="h5 mt-3">
+
+                        Blood Banks
+
+                    </h3>
+
+                    <p class="text-secondary">
+
+                        Manage inventory, stock availability
+                        and institutional donations.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- ADMINISTRATOR ROLE -->
+
+            <div class="col-md-6 col-xl">
+
+                <article class="bl-panel h-100">
+
+                    <i class="bi bi-shield-check
+                              text-danger fs-2"
+                       aria-hidden="true"></i>
+
+                    <h3 class="h5 mt-3">
+
+                        Administrators
+
+                    </h3>
+
+                    <p class="text-secondary">
+
+                        Verify accounts, review reports
+                        and monitor platform activity.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONSOLIDATED MEDICAL AND SAFETY NOTICE -->
+
+        <div class="bl-medical-notice mt-5">
+
+            <strong>
+
+                <i class="bi bi-info-circle me-2"
+                   aria-hidden="true"></i>
+
+                Medical and safety notice
+
+            </strong>
+
+            <p class="mb-0 mt-2">
+
+                BloodLink supports blood donation coordination.
+                It is not an emergency medical service,
+                does not provide emergency medical treatment
+                and does not determine clinical blood compatibility.
+
+                Donation eligibility, screening and blood release
+                must be confirmed by qualified healthcare
+                professionals.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- CALL TO ACTION -->
+
+<section class="cta-section">
+
+    <div class="container text-center">
+
+        <h2>
+
+            Be part of the difference.
+
+        </h2>
+
+        <p>
+
+            Join BloodLink and support better
+            blood donation coordination.
+
+        </p>
+
+        <a href="{% url 'frontend:register' %}"
+           class="btn btn-light btn-lg">
+
+            Create Your Account
+
+        </a>
+
+    </div>
+
+</section>
+
+
+{% endblock %}

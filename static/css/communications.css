@@ -1,0 +1,256 @@
+.communication-page {
+    min-height: 75vh;
+    color: #172033;
+}
+
+.communication-page [hidden],
+[data-notification-count][hidden] {
+    display: none !important;
+}
+
+.communication-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.communication-heading h1 {
+    font-weight: 750;
+    letter-spacing: -0.035em;
+}
+
+.communication-panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+}
+
+.communication-stat {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+}
+
+.communication-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #fff1f2;
+    color: #be123c;
+    font-size: 1.25rem;
+}
+
+.communication-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.notification-card,
+.report-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.notification-unread {
+    background: #f8fafc;
+    border-left: 4px solid #2563eb;
+}
+
+.notification-emergency {
+    border-left: 4px solid #be123c;
+}
+
+.notification-emergency .communication-icon {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.notification-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.notification-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.notification-heading h2 {
+    font-weight: 700;
+}
+
+.notification-preview {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.communication-description {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+}
+
+.communication-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.communication-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #64748b;
+}
+
+.communication-empty i {
+    font-size: 2.5rem;
+    color: #94a3b8;
+}
+
+.communication-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.communication-page .form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.communication-page .form-control,
+.communication-page .form-select {
+    min-height: 44px;
+    border-radius: 9px;
+    border-color: #dbe2ea;
+}
+
+.communication-page .form-control:focus,
+.communication-page .form-select:focus {
+    border-color: #be123c;
+    box-shadow: 0 0 0 0.2rem rgba(190, 18, 60, 0.12);
+}
+
+.communication-page .modal-content {
+    border: 0;
+    border-radius: 16px;
+}
+
+.report-timeline {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.report-timeline-step {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #64748b;
+}
+
+.timeline-marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border: 2px solid #cbd5e1;
+    border-radius: 50%;
+}
+
+.timeline-complete .timeline-marker {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #166534;
+}
+
+.timeline-current {
+    color: #172033;
+    font-weight: 700;
+}
+
+.notification-nav-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 20px;
+    background: #be123c;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+@media (max-width: 767px) {
+
+    .communication-panel {
+        padding: 1rem;
+    }
+
+    .communication-heading > .btn {
+        width: 100%;
+    }
+
+    .notification-layout {
+        gap: 0.75rem;
+    }
+
+    .communication-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+
+    .communication-actions .btn {
+        flex: 1 1 auto;
+    }
+
+    .communication-pagination {
+        gap: 0.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .communication-page *,
+    .communication-page *::before,
+    .communication-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

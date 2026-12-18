@@ -1,0 +1,500 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+
+{% block title %}
+Donation Management | BloodLink
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/donations.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="donation-page container py-5">
+
+    <div class="donation-heading mb-4">
+        <div>
+            <p class="text-danger fw-semibold mb-1">
+                BLOODLINK COORDINATION
+            </p>
+
+            <h1>Donation Management</h1>
+
+            <p class="text-secondary">
+                Schedule, verify and manage blood donations.
+            </p>
+        </div>
+
+        <button id="openSchedule"
+                class="btn btn-danger"
+                type="button"
+                hidden>
+            <i class="bi bi-plus-circle"></i>
+            Schedule Donation
+        </button>
+    </div>
+
+    <div id="donationMessage"
+         role="alert"
+         hidden></div>
+
+    <div id="donationLoading"
+         class="text-center py-5"
+         role="status">
+        <div class="spinner-border text-danger"></div>
+        <p>Loading donations...</p>
+    </div>
+
+    <div id="donationContent" hidden>
+
+        <div class="donation-stats mb-4">
+
+            <article class="donation-stat">
+                <i class="bi bi-clipboard-data"></i>
+                <span>Total donations</span>
+                <strong id="totalDonations">0</strong>
+            </article>
+
+            <article class="donation-stat">
+                <i class="bi bi-calendar-event"></i>
+                <span>Scheduled</span>
+                <strong id="scheduledDonations">0</strong>
+            </article>
+
+            <article class="donation-stat">
+                <i class="bi bi-check-circle"></i>
+                <span>Completed</span>
+                <strong id="completedDonations">0</strong>
+            </article>
+
+            <article class="donation-stat">
+                <i class="bi bi-x-circle"></i>
+                <span>Cancelled</span>
+                <strong id="cancelledDonations">0</strong>
+            </article>
+
+            <article class="donation-stat">
+                <i class="bi bi-droplet-fill"></i>
+                <span>Verified units</span>
+                <strong id="verifiedUnits">0</strong>
+            </article>
+
+        </div>
+
+        <div class="donation-panel mb-4">
+
+            <h2 class="h5 mb-3">Donation records</h2>
+
+            <form id="donationFilters"
+                  class="row g-3 mb-4">
+
+                <div class="col-md-3">
+                    <label for="donationSearch"
+                           class="form-label">
+                        Search
+                    </label>
+
+                    <input id="donationSearch"
+                           class="form-control"
+                           placeholder="Search records">
+                </div>
+
+                <div class="col-md-3">
+                    <label for="filterGroup"
+                           class="form-label">
+                        Blood group
+                    </label>
+
+                    <select id="filterGroup"
+                            class="form-select"></select>
+                </div>
+
+                <div class="col-md-3">
+                    <label for="filterComponent"
+                           class="form-label">
+                        Component
+                    </label>
+
+                    <select id="filterComponent"
+                            class="form-select"></select>
+                </div>
+
+                <div class="col-md-3">
+                    <label for="filterStatus"
+                           class="form-label">
+                        Status
+                    </label>
+
+                    <select id="filterStatus"
+                            class="form-select"></select>
+                </div>
+
+                <div class="col-12">
+                    <button class="btn btn-danger"
+                            type="submit">
+                        Apply filters
+                    </button>
+
+                    <button id="resetFilters"
+                            class="btn btn-outline-secondary"
+                            type="button">
+                        Reset
+                    </button>
+                </div>
+
+            </form>
+
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Blood group</th>
+                            <th>Component</th>
+                            <th>Units</th>
+                            <th>Donation date</th>
+                            <th>Status</th>
+                            <th>Verification</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="donationRows"></tbody>
+                </table>
+            </div>
+
+            <div id="donationEmpty"
+                 class="donation-empty"
+                 hidden>
+                <i class="bi bi-inbox"></i>
+                <h3>No donation records found</h3>
+                <p>Try changing the selected filters.</p>
+            </div>
+
+            <div id="donationPagination"
+                 class="donation-pagination"></div>
+
+        </div>
+
+    </div>
+
+    <!-- Scheduling modal -->
+
+    <div class="modal fade"
+         id="scheduleModal"
+         tabindex="-1"
+         aria-labelledby="scheduleTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+            <form id="scheduleForm"
+                  class="modal-content">
+
+                <div class="modal-header">
+                    <h2 id="scheduleTitle"
+                        class="modal-title h5">
+                        Schedule Donation
+                    </h2>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div id="scheduleError"
+                         class="alert alert-danger"
+                         role="alert"
+                         hidden></div>
+
+                    <div class="mb-3">
+                        <label for="donationMode"
+                               class="form-label">
+                            Donation type
+                        </label>
+
+                        <select id="donationMode"
+                                class="form-select">
+                            <option value="standalone">
+                                Standalone donation
+                            </option>
+
+                            <option value="linked">
+                                Request-linked donation
+                            </option>
+                        </select>
+                    </div>
+
+                    <div id="requestFields" hidden>
+
+                        <label for="linkedRequest"
+                               class="form-label">
+                            Blood request UUID
+                        </label>
+
+                        <div class="input-group mb-3">
+                            <input id="linkedRequest"
+                                   class="form-control"
+                                   autocomplete="off">
+
+                            <button id="loadResponses"
+                                    class="btn btn-outline-danger"
+                                    type="button">
+                                Load accepted donors
+                            </button>
+                        </div>
+
+                        <p id="linkedRequestInfo"
+                           class="small text-secondary"></p>
+
+                    </div>
+
+                    <div id="standaloneFields">
+
+                        <label for="donationGroup"
+                               class="form-label">
+                            Filter authorized donors
+                        </label>
+
+                        <div class="input-group mb-3">
+                            <select id="donationGroup"
+                                    class="form-select"></select>
+
+                            <button id="loadDonors"
+                                    class="btn btn-outline-danger"
+                                    type="button">
+                                Find donors
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <label for="selectedDonor"
+                           class="form-label">
+                        Select donor
+                    </label>
+
+                    <select id="selectedDonor"
+                            class="form-select"
+                            required>
+                        <option value="">
+                            Load donors first
+                        </option>
+                    </select>
+
+                    <div class="d-flex gap-2 mt-2 mb-3">
+                        <button id="donorPrevious"
+                                type="button"
+                                class="btn btn-sm btn-outline-secondary"
+                                disabled>
+                            Previous
+                        </button>
+
+                        <button id="donorNext"
+                                type="button"
+                                class="btn btn-sm btn-outline-secondary"
+                                disabled>
+                            Next
+                        </button>
+                    </div>
+
+                    <p id="donorSelectionInfo"
+                       class="small text-secondary"
+                       aria-live="polite"></p>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label for="donationComponent"
+                                   class="form-label">
+                                Blood component
+                            </label>
+
+                            <select id="donationComponent"
+                                    class="form-select"
+                                    required></select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="donationUnits"
+                                   class="form-label">
+                                Units
+                            </label>
+
+                            <input id="donationUnits"
+                                   class="form-control"
+                                   type="number"
+                                   min="1"
+                                   step="1"
+                                   value="1"
+                                   required>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="donationDate"
+                                   class="form-label">
+                                Donation date
+                            </label>
+
+                            <input id="donationDate"
+                                   class="form-control"
+                                   type="date"
+                                   required>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="donationRemarks"
+                                   class="form-label">
+                                Remarks
+                            </label>
+
+                            <textarea id="donationRemarks"
+                                      class="form-control"
+                                      maxlength="500"
+                                      rows="3"></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="alert alert-warning mt-3 mb-0">
+                        Scheduling does not establish medical
+                        eligibility. Qualified healthcare
+                        professionals must assess the donor.
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary"
+                            type="button"
+                            data-bs-dismiss="modal">
+                        Close
+                    </button>
+
+                    <button id="submitSchedule"
+                            class="btn btn-danger"
+                            type="submit">
+                        Schedule donation
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Completion and cancellation modal -->
+
+    <div class="modal fade"
+         id="actionModal"
+         tabindex="-1"
+         aria-labelledby="actionTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog">
+
+            <form id="actionForm"
+                  class="modal-content">
+
+                <div class="modal-header">
+                    <h2 id="actionTitle"
+                        class="modal-title h5">
+                        Review donation
+                    </h2>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div id="actionError"
+                         class="alert alert-danger"
+                         role="alert"
+                         hidden></div>
+
+                    <p id="actionDonationInfo"></p>
+
+                    <div id="completionFields">
+
+                        <label for="actualDonationDate"
+                               class="form-label">
+                            Actual donation date
+                        </label>
+
+                        <input id="actualDonationDate"
+                               class="form-control mb-3"
+                               type="date">
+
+                        <label for="actualDonationUnits"
+                               class="form-label">
+                            Actual donated units
+                        </label>
+
+                        <input id="actualDonationUnits"
+                               class="form-control mb-3"
+                               type="number"
+                               min="1"
+                               step="1">
+
+                        <div class="form-check mb-3">
+                            <input id="medicalScreening"
+                                   class="form-check-input"
+                                   type="checkbox">
+
+                            <label for="medicalScreening"
+                                   class="form-check-label">
+                                Medical screening has been
+                                completed and confirmed by
+                                qualified personnel.
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <label for="actionRemarks"
+                           class="form-label">
+                        Remarks
+                    </label>
+
+                    <textarea id="actionRemarks"
+                              class="form-control"
+                              maxlength="500"
+                              rows="3"></textarea>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Close
+                    </button>
+
+                    <button id="submitAction"
+                            type="submit"
+                            class="btn btn-danger">
+                        Confirm
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script type="module"
+        src="{% static 'js/modules/donations.js' %}">
+</script>
+{% endblock %}

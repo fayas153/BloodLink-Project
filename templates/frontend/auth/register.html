@@ -1,0 +1,398 @@
+
+{% extends 'frontend/base.html' %}
+{% load static %}
+
+{% block title %}Register | BloodLink{% endblock %}
+
+{% block page_name %}register{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="container">
+
+        <div class="auth-wrapper register-wrapper">
+
+            <div class="auth-banner">
+
+                <div class="auth-brand">
+                    <i class="bi bi-droplet-fill"></i>
+                    BloodLink
+                </div>
+
+                <div class="auth-illustration">
+                    <i class="bi bi-people"></i>
+                </div>
+
+                <h2>Be part of the difference.</h2>
+
+                <p>
+                    Join a community working towards
+                    better blood donation coordination.
+                </p>
+
+                <p>
+                    <i class="bi bi-check-circle me-2"></i>
+                    Donor and requester accounts
+                </p>
+
+                <p>
+                    <i class="bi bi-check-circle me-2"></i>
+                    Hospital and blood bank registration
+                </p>
+
+                <p>
+                    <i class="bi bi-check-circle me-2"></i>
+                    Role-based access
+                </p>
+
+            </div>
+
+            <div class="auth-form-panel">
+
+                <span class="section-label">
+                    JOIN BLOODLINK
+                </span>
+
+                <h1>Create your account</h1>
+
+                <p class="text-secondary">
+                    Complete the information below.
+                </p>
+
+                <div id="authMessage"
+                     role="alert"
+                     hidden>
+                </div>
+
+                <form id="registerForm">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <label for="first_name"
+                                   class="form-label">
+                                First name
+                            </label>
+
+                            <input type="text"
+                                   id="first_name"
+                                   name="first_name"
+                                   class="form-control"
+                                   autocomplete="given-name"
+                                   maxlength="150"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label for="last_name"
+                                   class="form-label">
+                                Last name
+                            </label>
+
+                            <input type="text"
+                                   id="last_name"
+                                   name="last_name"
+                                   class="form-control"
+                                   autocomplete="family-name"
+                                   maxlength="150">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label for="username"
+                                   class="form-label">
+                                Username
+                            </label>
+
+                            <input type="text"
+                                   id="username"
+                                   name="username"
+                                   class="form-control"
+                                   autocomplete="username"
+                                   maxlength="150"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label for="email"
+                                   class="form-label">
+                                Email
+                            </label>
+
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   class="form-control"
+                                   autocomplete="email"
+                                   maxlength="254"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label for="role"
+                                   class="form-label">
+                                Account role
+                            </label>
+
+                            <select id="role"
+                                    name="role"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">
+                                    Select role
+                                </option>
+
+                                <option value="Donor">
+                                    Donor
+                                </option>
+
+                                <option value="Requester">
+                                    Requester
+                                </option>
+
+                                <option value="Hospital">
+                                    Hospital
+                                </option>
+
+                                <option value="Blood Bank">
+                                    Blood Bank
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label for="phone"
+                                   class="form-label">
+                                Phone
+                            </label>
+
+                            <input type="tel"
+                                   id="phone"
+                                   name="phone"
+                                   class="form-control"
+                                   autocomplete="tel"
+                                   maxlength="15">
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <label for="address"
+                                   class="form-label">
+                                Address
+                            </label>
+
+                            <textarea id="address"
+                                      name="address"
+                                      class="form-control"
+                                      autocomplete="street-address"
+                                      rows="2"></textarea>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label for="city"
+                                   class="form-label">
+                                City
+                            </label>
+
+                            <input type="text"
+                                   id="city"
+                                   name="city"
+                                   class="form-control"
+                                   maxlength="100">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label for="district"
+                                   class="form-label">
+                                District
+                            </label>
+
+                            <input type="text"
+                                   id="district"
+                                   name="district"
+                                   class="form-control"
+                                   maxlength="100">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label for="state"
+                                   class="form-label">
+                                State
+                            </label>
+
+                            <input type="text"
+                                   id="state"
+                                   name="state"
+                                   class="form-control"
+                                   maxlength="100">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label for="pincode"
+                                   class="form-label">
+                                PIN code
+                            </label>
+
+                            <input type="text"
+                                   id="pincode"
+                                   name="pincode"
+                                   class="form-control"
+                                   autocomplete="postal-code"
+                                   maxlength="10">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label for="password"
+                                   class="form-label">
+                                Password
+                            </label>
+
+                            <div class="input-group">
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    class="form-control"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-secondary"
+                                    data-password-toggle="password"
+                                    aria-label="Show password"
+                                    aria-pressed="false"
+                                >
+                                    <i class="bi bi-eye"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label for="confirm_password"
+                                   class="form-label">
+                                Confirm password
+                            </label>
+
+                            <div class="input-group">
+
+                                <input
+                                    type="password"
+                                    id="confirm_password"
+                                    name="confirm_password"
+                                    class="form-control"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-secondary"
+                                    data-password-toggle="confirm_password"
+                                    aria-label="Show password"
+                                    aria-pressed="false"
+                                >
+                                    <i class="bi bi-eye"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <small class="text-secondary">
+
+                                Use a strong password with
+                                at least eight characters.
+                                Common passwords may be rejected.
+
+                            </small>
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <div class="alert alert-info small">
+
+                                Donors, hospitals and blood
+                                banks may require additional
+                                profile information and
+                                administrative verification.
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <button type="submit"
+                                    class="btn btn-danger w-100">
+
+                                Create Account
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+                <p class="text-center mt-4">
+
+                    Already registered?
+
+                    <a href="{% url 'frontend:login' %}"
+                       class="auth-link">
+                        Sign in
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

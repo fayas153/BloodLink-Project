@@ -1,0 +1,490 @@
+
+{% extends 'frontend/base.html' %}
+{% load static %}
+
+{% block title %}
+Blood Inventory | BloodLink
+{% endblock %}
+
+{% block page_name %}inventory{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/inventory.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div id="pageLoading" class="text-center py-5">
+    <div class="spinner-border text-danger"
+         role="status"></div>
+    <p class="mt-3">Loading inventory...</p>
+</div>
+
+<div id="protectedContent" hidden>
+
+    <main class="inventory-workspace container py-4">
+
+        <header class="inventory-header">
+
+            <a href="{% url 'frontend:dashboard' %}">
+                <i class="bi bi-arrow-left"></i>
+                Back to Dashboard
+            </a>
+
+            <div class="d-flex flex-wrap
+                        justify-content-between
+                        align-items-center gap-3 mt-3">
+
+                <div>
+                    <h1>Blood Inventory</h1>
+                    <p class="mb-0">
+                        Manage blood batches, available units
+                        and expiry information.
+                    </p>
+                </div>
+
+                <button id="inventoryAddButton"
+                        class="btn btn-light"
+                        type="button"
+                        hidden>
+                    <i class="bi bi-plus-circle me-1"></i>
+                    Add Blood Batch
+                </button>
+
+            </div>
+
+        </header>
+
+        <div id="inventoryMessage"
+             role="alert"
+             hidden></div>
+
+        <div id="inventoryAccessDenied"
+             class="alert alert-warning"
+             hidden>
+            Inventory management requires an authorized
+            administrator or verified institution.
+        </div>
+
+        <div id="inventoryContent" hidden>
+
+            <div id="inventoryReadOnly"
+                 class="alert alert-info"
+                 hidden>
+                Administrator view: inventory is read-only.
+            </div>
+
+            <section class="row g-3 mb-4"
+                     id="inventorySummary">
+
+                <div class="col-6 col-xl-3">
+                    <article class="inventory-stat">
+                        <i class="bi bi-droplet-fill text-danger"></i>
+                        <span>Available Units</span>
+                        <strong id="inventoryAvailableUnits">--</strong>
+                    </article>
+                </div>
+
+                <div class="col-6 col-xl-3">
+                    <article class="inventory-stat">
+                        <i class="bi bi-box-seam text-primary"></i>
+                        <span>Total Batches</span>
+                        <strong id="inventoryTotalBatches">--</strong>
+                    </article>
+                </div>
+
+                <div class="col-6 col-xl-3">
+                    <article class="inventory-stat">
+                        <i class="bi bi-clock-history text-warning"></i>
+                        <span>Expiring Batches</span>
+                        <strong id="inventoryExpiringBatches">--</strong>
+                    </article>
+                </div>
+
+                <div class="col-6 col-xl-3">
+                    <article class="inventory-stat">
+                        <i class="bi bi-calendar-x text-danger"></i>
+                        <span>Expired Batches</span>
+                        <strong id="inventoryExpiredBatches">--</strong>
+                    </article>
+                </div>
+
+            </section>
+
+            <div id="inventoryExpiryAlert"
+                 class="alert alert-warning"
+                 hidden></div>
+
+            <section class="row g-3 mb-4">
+
+                <div class="col-lg-7">
+                    <article class="inventory-panel">
+                        <h2 class="fs-5">
+                            Stock by Blood Group
+                        </h2>
+                        <div class="inventory-chart">
+                            <canvas id="inventoryGroupChart"
+                                    role="img"
+                                    aria-label="Available units by blood group">
+                            </canvas>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-lg-5">
+                    <article class="inventory-panel">
+                        <h2 class="fs-5">
+                            Stock by Component
+                        </h2>
+                        <div class="inventory-chart">
+                            <canvas id="inventoryComponentChart"
+                                    role="img"
+                                    aria-label="Available units by component">
+                            </canvas>
+                        </div>
+                    </article>
+                </div>
+
+                <p id="inventoryChartNotice"
+                   class="small text-secondary"
+                   role="status"></p>
+
+            </section>
+
+            <section class="inventory-panel">
+
+                <h2 class="fs-5 mb-3">
+                    Inventory Batches
+                </h2>
+
+                <form id="inventoryFilterForm"
+                      class="row g-3 mb-4">
+
+                    <div class="col-md-4">
+                        <label for="inventorySearch"
+                               class="form-label">
+                            Search Batch
+                        </label>
+                        <input id="inventorySearch"
+                               class="form-control"
+                               maxlength="100"
+                               placeholder="Batch number">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="inventoryGroupFilter"
+                               class="form-label">
+                            Blood Group
+                        </label>
+                        <select id="inventoryGroupFilter"
+                                class="form-select">
+                            <option value="">All groups</option>
+                            <option>A+</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>B-</option>
+                            <option>AB+</option>
+                            <option>AB-</option>
+                            <option>O+</option>
+                            <option>O-</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="inventoryComponentFilter"
+                               class="form-label">
+                            Component
+                        </label>
+                        <select id="inventoryComponentFilter"
+                                class="form-select">
+                            <option value="">All components</option>
+                            <option>Whole Blood</option>
+                            <option>Red Cells</option>
+                            <option>Plasma</option>
+                            <option>Platelets</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="inventoryStatusFilter"
+                               class="form-label">
+                            Stock Status
+                        </label>
+                        <select id="inventoryStatusFilter"
+                                class="form-select">
+                            <option value="">All statuses</option>
+                            <option value="available">Available</option>
+                            <option value="low">Low stock</option>
+                            <option value="expiring">Expiring soon</option>
+                            <option value="expired">Expired</option>
+                            <option value="empty">Out of stock</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-8 d-flex
+                                align-items-end gap-2">
+
+                        <button id="inventoryFilterButton"
+                                class="btn btn-danger"
+                                type="submit">
+                            Apply Filters
+                        </button>
+
+                        <button id="inventoryResetButton"
+                                class="btn btn-outline-secondary"
+                                type="button">
+                            Reset
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <p id="inventoryCount"
+                   class="small text-secondary"
+                   aria-live="polite"></p>
+
+                <div id="inventoryLoading"
+                     class="text-center py-5"
+                     hidden>
+                    <div class="spinner-border text-danger"
+                         role="status"></div>
+                    <p class="mt-2">Loading batches...</p>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table inventory-table
+                                  align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Batch</th>
+                                <th>Blood Group</th>
+                                <th>Component</th>
+                                <th>Units</th>
+                                <th>Expiry</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="inventoryTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div id="inventoryEmpty"
+                     class="inventory-empty"
+                     hidden>
+                    No matching inventory batches.
+                </div>
+
+                <nav id="inventoryPagination"
+                     class="d-flex justify-content-between
+                            align-items-center gap-2 mt-3"
+                     aria-label="Inventory pagination">
+
+                    <button id="inventoryPrevious"
+                            type="button"
+                            class="btn btn-outline-secondary btn-sm">
+                        Previous
+                    </button>
+
+                    <span id="inventoryPageInfo"
+                          class="small"></span>
+
+                    <button id="inventoryNext"
+                            type="button"
+                            class="btn btn-outline-secondary btn-sm">
+                        Next
+                    </button>
+
+                </nav>
+
+            </section>
+
+            <div class="alert alert-info mt-4">
+                Recorded stock availability does not authorize
+                transfusion or blood release. Healthcare
+                professionals must verify suitability and
+                availability before use.
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- CREATE AND EDIT MODAL -->
+
+    <div class="modal fade"
+         id="inventoryModal"
+         tabindex="-1"
+         aria-labelledby="inventoryModalTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered
+                    modal-dialog-scrollable">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h2 id="inventoryModalTitle"
+                        class="modal-title fs-5">
+                        Add Blood Batch
+                    </h2>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+
+                </div>
+
+                <form id="inventoryForm">
+
+                    <div class="modal-body">
+
+                        <div id="inventoryFormMessage"
+                             role="alert"
+                             hidden></div>
+
+                        <div class="mb-3">
+
+                            <label for="inventoryBatchNumber"
+                                   class="form-label">
+                                Batch Number
+                            </label>
+
+                            <input id="inventoryBatchNumber"
+                                   name="batch_number"
+                                   class="form-control"
+                                   maxlength="100"
+                                   required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="inventoryBloodGroup"
+                                   class="form-label">
+                                Blood Group
+                            </label>
+
+                            <select id="inventoryBloodGroup"
+                                    name="blood_group"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">Select group</option>
+                                <option>A+</option>
+                                <option>A-</option>
+                                <option>B+</option>
+                                <option>B-</option>
+                                <option>AB+</option>
+                                <option>AB-</option>
+                                <option>O+</option>
+                                <option>O-</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="inventoryBloodComponent"
+                                   class="form-label">
+                                Blood Component
+                            </label>
+
+                            <select id="inventoryBloodComponent"
+                                    name="blood_component"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">Select component</option>
+                                <option>Whole Blood</option>
+                                <option>Red Cells</option>
+                                <option>Plasma</option>
+                                <option>Platelets</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="inventoryUnits"
+                                   class="form-label">
+                                Available Units
+                            </label>
+
+                            <input id="inventoryUnits"
+                                   name="units_available"
+                                   type="number"
+                                   min="0"
+                                   step="1"
+                                   max="2147483647"
+                                   class="form-control"
+                                   required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="inventoryExpiryDate"
+                                   class="form-label">
+                                Expiry Date
+                            </label>
+
+                            <input id="inventoryExpiryDate"
+                                   name="expiry_date"
+                                   type="date"
+                                   class="form-control"
+                                   required>
+
+                        </div>
+
+                        <p id="inventoryEditNotice"
+                           class="small text-secondary"
+                           hidden>
+                            Only available units can be changed.
+                            Original batch details are protected.
+                        </p>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button id="inventorySaveButton"
+                                type="submit"
+                                class="btn btn-danger">
+                            Save Batch
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+{% endblock %}

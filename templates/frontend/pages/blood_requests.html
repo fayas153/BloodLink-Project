@@ -1,0 +1,720 @@
+
+{% extends 'frontend/base.html' %}
+{% load static %}
+
+{% block title %}Blood Requests | BloodLink{% endblock %}
+
+{% block page_name %}blood-requests{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/requests.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<div id="pageLoading" class="text-center py-5">
+
+    <div class="spinner-border text-danger"
+         role="status"></div>
+
+    <p class="mt-3">Loading blood requests...</p>
+
+</div>
+
+<div id="protectedContent" hidden>
+
+    <main class="request-workspace container py-4">
+
+        <!-- PAGE HEADER -->
+
+        <header class="request-header">
+
+            <div>
+
+                <a href="{% url 'frontend:dashboard' %}"
+                   class="request-back-link">
+
+                    <i class="bi bi-arrow-left"></i>
+                    Back to Dashboard
+
+                </a>
+
+                <h1>Blood Requests</h1>
+
+                <p>
+                    Manage blood requirements and coordinate
+                    with verified institutions.
+                </p>
+
+            </div>
+
+            <button id="newRequestButton"
+                    class="btn btn-danger"
+                    type="button"
+                    hidden>
+
+                <i class="bi bi-plus-circle me-2"></i>
+                New Request
+
+            </button>
+
+        </header>
+
+        <div id="requestMessage"
+             role="alert"
+             hidden></div>
+
+        <div id="requestVerificationNotice"
+             class="alert alert-warning"
+             hidden>
+
+            Account verification is required for
+            restricted blood request operations.
+
+        </div>
+
+        <!-- FILTERS -->
+
+        <section class="request-panel">
+
+            <form id="requestFilterForm">
+
+                <div class="row g-3">
+
+                    <div class="col-lg-4 col-md-6">
+
+                        <label for="requestSearch"
+                               class="form-label">
+                            Search
+                        </label>
+
+                        <input id="requestSearch"
+                               name="search"
+                               class="form-control"
+                               placeholder="Hospital, city or blood group">
+
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+
+                        <label for="filterBloodGroup"
+                               class="form-label">
+                            Blood Group
+                        </label>
+
+                        <select id="filterBloodGroup"
+                                name="blood_group"
+                                class="form-select">
+
+                            <option value="">All groups</option>
+                            <option>A+</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>B-</option>
+                            <option>AB+</option>
+                            <option>AB-</option>
+                            <option>O+</option>
+                            <option>O-</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+
+                        <label for="filterComponent"
+                               class="form-label">
+                            Component
+                        </label>
+
+                        <select id="filterComponent"
+                                name="blood_component"
+                                class="form-select">
+
+                            <option value="">All components</option>
+                            <option>Whole Blood</option>
+                            <option>Red Cells</option>
+                            <option>Plasma</option>
+                            <option>Platelets</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+
+                        <label for="filterUrgency"
+                               class="form-label">
+                            Urgency
+                        </label>
+
+                        <select id="filterUrgency"
+                                name="urgency"
+                                class="form-select">
+
+                            <option value="">All levels</option>
+                            <option>Normal</option>
+                            <option>Urgent</option>
+                            <option>Emergency</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+
+                        <label for="filterStatus"
+                               class="form-label">
+                            Status
+                        </label>
+
+                        <select id="filterStatus"
+                                name="status"
+                                class="form-select">
+
+                            <option value="">All statuses</option>
+                            <option>Pending</option>
+                            <option>Accepted</option>
+                            <option>In Progress</option>
+                            <option>Completed</option>
+                            <option>Cancelled</option>
+                            <option>Expired</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-3">
+
+                    <button id="applyFilters"
+                            type="submit"
+                            class="btn btn-danger">
+
+                        <i class="bi bi-search me-1"></i>
+                        Apply Filters
+
+                    </button>
+
+                    <button id="resetFilters"
+                            type="button"
+                            class="btn btn-outline-secondary">
+
+                        Reset
+
+                    </button>
+
+                    <button id="myRequestsButton"
+                            type="button"
+                            class="btn btn-outline-danger"
+                            aria-pressed="false"
+                            hidden>
+
+                        My Requests
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- REQUEST LIST -->
+
+        <section class="mt-4">
+
+            <div class="request-list-heading">
+
+                <h2>Request Records</h2>
+
+                <span id="requestCount"
+                      class="text-secondary"
+                      aria-live="polite"></span>
+
+            </div>
+
+            <div id="requestListLoading"
+                 class="text-center py-5"
+                 hidden>
+
+                <div class="spinner-border text-danger"
+                     role="status"></div>
+
+                <p class="mt-2">Loading requests...</p>
+
+            </div>
+
+            <div id="requestList"
+                 class="request-grid"
+                 aria-live="polite"></div>
+
+            <nav id="requestPagination"
+                 class="request-pagination"
+                 aria-label="Request pagination"
+                 hidden>
+
+                <button id="previousPage"
+                        type="button"
+                        class="btn btn-outline-secondary">
+
+                    Previous
+
+                </button>
+
+                <span id="pageInformation"></span>
+
+                <button id="nextPage"
+                        type="button"
+                        class="btn btn-outline-secondary">
+
+                    Next
+
+                </button>
+
+            </nav>
+
+        </section>
+
+    </main>
+
+    <!-- ============================================ -->
+    <!-- CREATE / EDIT MODAL                          -->
+    <!-- ============================================ -->
+
+    <div class="modal fade"
+         id="requestFormModal"
+         tabindex="-1"
+         aria-labelledby="requestFormTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+            <form id="bloodRequestForm"
+                  class="modal-content"
+                  method="post">
+
+                {% csrf_token %}
+
+                <!-- MODAL HEADER -->
+
+                <div class="modal-header">
+
+                    <h2 id="requestFormTitle"
+                        class="modal-title fs-5">
+
+                        Create Blood Request
+
+                    </h2>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+
+                </div>
+
+                <!-- SCROLLABLE MODAL BODY -->
+
+                <div class="modal-body">
+
+                    <div id="requestFormMessage"
+                         role="alert"
+                         hidden></div>
+
+                    <div class="row g-3">
+
+                        <!-- VERIFIED HOSPITAL -->
+
+                        <div class="col-12">
+
+                            <label for="requestHospital"
+                                   class="form-label">
+                                Verified Hospital
+                            </label>
+
+                            <select id="requestHospital"
+                                    name="hospital"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">
+                                    Select a hospital
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- PATIENT NAME -->
+
+                        <div class="col-md-6">
+
+                            <label for="patientName"
+                                   class="form-label">
+                                Patient Name
+                            </label>
+
+                            <input id="patientName"
+                                   name="patient_name"
+                                   class="form-control"
+                                   maxlength="150"
+                                   required>
+
+                        </div>
+
+                        <!-- CONTACT NUMBER -->
+
+                        <div class="col-md-6">
+
+                            <label for="requestContact"
+                                   class="form-label">
+                                Contact Number
+                            </label>
+
+                            <input id="requestContact"
+                                   name="contact_number"
+                                   type="tel"
+                                   class="form-control"
+                                   maxlength="15"
+                                   required>
+
+                        </div>
+
+                        <!-- BLOOD GROUP -->
+
+                        <div class="col-md-6">
+
+                            <label for="requestBloodGroup"
+                                   class="form-label">
+                                Blood Group
+                            </label>
+
+                            <select id="requestBloodGroup"
+                                    name="blood_group"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">Select group</option>
+                                <option>A+</option>
+                                <option>A-</option>
+                                <option>B+</option>
+                                <option>B-</option>
+                                <option>AB+</option>
+                                <option>AB-</option>
+                                <option>O+</option>
+                                <option>O-</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- BLOOD COMPONENT -->
+
+                        <div class="col-md-6">
+
+                            <label for="requestComponent"
+                                   class="form-label">
+                                Blood Component
+                            </label>
+
+                            <select id="requestComponent"
+                                    name="blood_component"
+                                    class="form-select"
+                                    required>
+
+                                <option>Red Cells</option>
+                                <option>Whole Blood</option>
+                                <option>Plasma</option>
+                                <option>Platelets</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- UNITS REQUIRED -->
+
+                        <div class="col-md-6">
+
+                            <label for="requestUnits"
+                                   class="form-label">
+                                Units Required
+                            </label>
+
+                            <input id="requestUnits"
+                                   name="units_required"
+                                   type="number"
+                                   min="1"
+                                   step="1"
+                                   value="1"
+                                   class="form-control"
+                                   required>
+
+                        </div>
+
+                        <!-- URGENCY -->
+
+                        <div class="col-md-6">
+
+                            <label for="requestUrgency"
+                                   class="form-label">
+                                Urgency
+                            </label>
+
+                            <select id="requestUrgency"
+                                    name="urgency"
+                                    class="form-select">
+
+                                <option>Normal</option>
+                                <option>Urgent</option>
+                                <option>Emergency</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- REQUIRED DATE AND TIME -->
+
+                        <div class="col-12">
+
+                            <label for="requestRequiredDate"
+                                   class="form-label">
+                                Required Date and Time
+                            </label>
+
+                            <input id="requestRequiredDate"
+                                   name="required_date"
+                                   type="datetime-local"
+                                   class="form-control"
+                                   required>
+
+                            <small class="text-secondary">
+                                Enter the date and time in your
+                                device's local time zone.
+                            </small>
+
+                        </div>
+
+                        <!-- ADDITIONAL INFORMATION -->
+
+                        <div class="col-12">
+
+                            <label for="requestDescription"
+                                   class="form-label">
+                                Additional Information
+                            </label>
+
+                            <textarea id="requestDescription"
+                                      name="description"
+                                      class="form-control"
+                                      rows="3"></textarea>
+
+                        </div>
+
+                    </div>
+
+                    <!-- MEDICAL AND PRIVACY NOTICE -->
+
+                    <div class="alert alert-info mt-3 mb-0">
+
+                        Blood group and component requirements
+                        must be confirmed by healthcare professionals.
+                        Do not include unnecessary sensitive
+                        patient information.
+
+                    </div>
+
+                </div>
+
+                <!-- MODAL FOOTER -->
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">
+
+                        Close
+
+                    </button>
+
+                    <button id="saveRequestButton"
+                            type="submit"
+                            class="btn btn-danger">
+
+                        Create Request
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- ============================================ -->
+    <!-- REQUEST DETAILS MODAL                        -->
+    <!-- ============================================ -->
+
+    <div class="modal fade"
+         id="requestDetailModal"
+         tabindex="-1"
+         aria-labelledby="requestDetailTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h2 id="requestDetailTitle"
+                        class="modal-title fs-5">
+
+                        Blood Request Details
+
+                    </h2>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div id="detailMessage"
+                         role="alert"
+                         hidden></div>
+
+                    <div id="requestDetailContent"></div>
+
+                    <div id="requestDetailActions"
+                         class="d-flex flex-wrap gap-2 mt-3"></div>
+
+                    <!-- STATUS MANAGEMENT -->
+
+                    <section id="requestStatusSection"
+                             class="border-top pt-3 mt-4"
+                             hidden>
+
+                        <h3 class="fs-6">Update Status</h3>
+
+                        <form id="requestStatusForm">
+
+                            <select id="newRequestStatus"
+                                    class="form-select mb-2"
+                                    required></select>
+
+                            <textarea id="statusRemarks"
+                                      class="form-control mb-2"
+                                      placeholder="Remarks (optional)"
+                                      rows="2"></textarea>
+
+                            <button type="submit"
+                                    class="btn btn-danger">
+
+                                Update Status
+
+                            </button>
+
+                        </form>
+
+                    </section>
+
+                    <!-- DONOR RESPONSE -->
+
+                    <section id="donorResponseSection"
+                             class="border-top pt-3 mt-4"
+                             hidden>
+
+                        <h3 class="fs-6">Respond to Request</h3>
+
+                        <form id="donorResponseForm">
+
+                            <select id="donorResponseStatus"
+                                    class="form-select mb-2"
+                                    required>
+
+                                <option value="">Select response</option>
+                                <option value="Accepted">Accept</option>
+                                <option value="Rejected">Reject</option>
+
+                            </select>
+
+                            <textarea id="donorResponseMessage"
+                                      class="form-control mb-2"
+                                      placeholder="Optional message"
+                                      rows="2"></textarea>
+
+                            <button type="submit"
+                                    class="btn btn-danger">
+
+                                Submit Response
+
+                            </button>
+
+                        </form>
+
+                        <p class="small text-secondary mt-2">
+
+                            Acceptance expresses willingness to donate.
+                            Medical screening is still required.
+
+                        </p>
+
+                    </section>
+
+                    <!-- DONOR RESPONSES -->
+
+                    <section id="requestResponsesSection"
+                             class="border-top pt-3 mt-4"
+                             hidden>
+
+                        <h3 class="fs-6">Donor Responses</h3>
+
+                        <div id="requestResponses"></div>
+
+                    </section>
+
+                    <!-- TRACKING TIMELINE -->
+
+                    <section class="border-top pt-3 mt-4">
+
+                        <h3 class="fs-6">Request Tracking</h3>
+
+                        <div id="requestTimeline"
+                             class="request-timeline"></div>
+
+                    </section>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">
+
+                        Close
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

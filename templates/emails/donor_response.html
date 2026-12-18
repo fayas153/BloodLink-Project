@@ -1,0 +1,56 @@
+{% extends "emails/base_email.html" %}
+
+{% block content %}
+
+<h2 style="color:#b91c1c;">
+    Blood Request Response
+</h2>
+
+<p>Hello,</p>
+
+<p>
+    A donor has updated their response to your
+    blood request.
+</p>
+
+<div style="background:#f4f4f5;padding:20px;">
+
+    <p>
+        <strong>Blood Group:</strong>
+        {{ blood_group }}
+    </p>
+
+    <p>
+        <strong>Hospital:</strong>
+        {{ hospital_name }}
+    </p>
+
+    <p>
+        <strong>Donor Response:</strong>
+        {{ response_status }}
+    </p>
+
+</div>
+
+<p>
+    Sign in to BloodLink to review the response
+    and coordinate with the hospital.
+</p>
+
+<p>
+    An accepted response does not guarantee
+    donation eligibility or successful donation.
+</p>
+
+<p>
+    <a href="{{ frontend_url }}"
+       style="background:#b91c1c;color:white;
+              padding:12px 24px;text-decoration:none;
+              border-radius:6px;display:inline-block;">
+
+        View BloodLink
+
+    </a>
+</p>
+
+{% endblock %}

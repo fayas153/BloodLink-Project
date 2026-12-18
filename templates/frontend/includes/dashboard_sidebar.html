@@ -1,0 +1,206 @@
+<aside id="dashboardSidebar"
+       class="dashboard-sidebar"
+       aria-label="Dashboard navigation">
+
+    <!-- ==========================================
+         SIDEBAR BRAND
+    =========================================== -->
+
+    <a href="{% url 'frontend:dashboard' %}"
+       class="sidebar-brand">
+
+        <i class="bi bi-droplet-fill"></i>
+
+        <span>BloodLink</span>
+
+    </a>
+
+
+    <!-- ==========================================
+         ACCOUNT INFORMATION
+    =========================================== -->
+
+    <div class="sidebar-account">
+
+        <div class="sidebar-avatar">
+
+            <i class="bi bi-person-circle"></i>
+
+        </div>
+
+        <div class="overflow-hidden">
+
+            <strong id="sidebarUsername"></strong>
+
+            <small id="sidebarRole"></small>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         WORKSPACE NAVIGATION
+    =========================================== -->
+
+    <div class="sidebar-label">
+
+        WORKSPACE
+
+    </div>
+
+
+    <!-- ==========================================
+         DYNAMIC ROLE-BASED NAVIGATION
+
+         Populated by the existing dashboard
+         JavaScript navigation mechanism.
+
+         Phase 16I:
+         - Notifications: All five roles
+         - My Reports: Donor, Requester,
+           Hospital and Blood Bank
+
+         Phase 16J:
+         - Administration Center
+         - Administrator Account Management
+         - Administrative Analytics
+         - Administrator Report Review
+         - Administrative Audit Logs
+    =========================================== -->
+
+    <nav id="sidebarNavigation"
+         class="sidebar-navigation"
+         data-notifications-url="{% url 'frontend:notifications' %}"
+         data-reports-url="{% url 'frontend:reports' %}">
+
+    </nav>
+
+
+    <!-- ==========================================
+         PHASE 16J - ADMINISTRATOR NAVIGATION
+
+         Kept outside sidebarNavigation because
+         dashboard.js dynamically replaces the
+         contents of that navigation container.
+
+         Hidden until administrator authorization
+         is confirmed by existing JavaScript.
+    =========================================== -->
+
+    <div class="sidebar-navigation">
+
+        <a href="{% url 'frontend:administration' %}"
+           class="sidebar-link"
+           data-admin-only
+           hidden>
+
+            <i class="bi bi-shield-check"
+               aria-hidden="true"></i>
+
+            <span>Administration Center</span>
+
+        </a>
+
+    </div>
+
+
+    <!-- ==========================================
+         NOTIFICATION LINK TEMPLATE
+    =========================================== -->
+
+    <template id="sidebarNotificationTemplate">
+
+        <a href="{% url 'frontend:notifications' %}"
+           class="sidebar-link">
+
+            <i class="bi bi-bell"
+               aria-hidden="true"></i>
+
+            <span>Notifications</span>
+
+            <span class="notification-nav-badge"
+                  data-notification-count
+                  aria-label="Unread notifications"
+                  hidden>
+
+                0
+
+            </span>
+
+        </a>
+
+    </template>
+
+
+    <!-- ==========================================
+         MY REPORTS LINK TEMPLATE
+    =========================================== -->
+
+    <template id="sidebarReportsTemplate">
+
+        <a href="{% url 'frontend:reports' %}"
+           class="sidebar-link">
+
+            <i class="bi bi-flag"
+               aria-hidden="true"></i>
+
+            <span>My Reports</span>
+
+        </a>
+
+    </template>
+
+
+    <!-- ==========================================
+         ACCOUNT SETTINGS AND LOGOUT
+    =========================================== -->
+
+    <div class="sidebar-bottom">
+
+        <a href="{% url 'frontend:profile' %}"
+           class="sidebar-link">
+
+            <i class="bi bi-person-gear"></i>
+
+            Account Settings
+
+        </a>
+
+
+        <a href="{% url 'frontend:home' %}"
+           class="sidebar-link">
+
+            <i class="bi bi-house"></i>
+
+            Home
+
+        </a>
+
+
+        <button type="button"
+                class="sidebar-link sidebar-logout"
+                data-logout>
+
+            <i class="bi bi-box-arrow-right"></i>
+
+            Logout
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- ==============================================
+     MOBILE SIDEBAR OVERLAY
+=============================================== -->
+
+<button id="sidebarOverlay"
+        class="sidebar-overlay"
+        type="button"
+        aria-label="Close dashboard navigation"
+        hidden>
+
+</button>

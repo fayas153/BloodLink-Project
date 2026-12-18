@@ -1,0 +1,181 @@
+{% load static %}
+
+<!doctype html>
+
+<html lang="en">
+
+  <head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+
+    <meta
+      name="description"
+      content="BloodLink blood donation and coordination platform"
+    />
+
+    <title>
+      {% block title %}BloodLink{% endblock %}
+    </title>
+
+
+    <!-- Favicon -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      href="{% static 'images/blood_drop.png' %}"
+    />
+
+
+    <!-- Bootstrap CSS -->
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+
+    <!-- Bootstrap Icons -->
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+
+    <!-- Phase 16F - Leaflet CSS -->
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+
+
+    <!-- Custom CSS -->
+
+    <link
+      rel="stylesheet"
+      href="{% static 'css/style.css' %}"
+    />
+
+
+    <!-- Phase 16F - Smart Donor Matching CSS -->
+
+    <link
+      rel="stylesheet"
+      href="{% static 'css/matching.css' %}"
+    />
+
+
+    {% block extra_css %}{% endblock %}
+
+
+    <!-- Global Integration CSS -->
+
+    <link
+      rel="stylesheet"
+      href="{% static 'css/integration.css' %}"
+    />
+
+  </head>
+
+
+  <body
+    data-page="{% block page_name %}public{% endblock %}"
+    data-role="{{ expected_role|default:'' }}"
+  >
+
+
+    <!-- Accessibility - Skip Navigation -->
+
+    <a
+      href="#main-content"
+      class="skip-navigation"
+    >
+      Skip to main content
+    </a>
+
+
+    <!-- Navigation -->
+
+    {% include 'frontend/includes/navbar.html' %}
+
+
+    <!-- Main Content -->
+
+    <main id="main-content" tabindex="-1">
+
+      <div class="container">
+
+        <div
+          id="globalMessage"
+          role="status"
+          aria-live="polite"
+          class="mt-3"
+          hidden
+        ></div>
+
+      </div>
+
+
+      {% block content %}
+
+      {% endblock %}
+
+    </main>
+
+
+    <!-- Footer -->
+
+    {% include 'frontend/includes/footer.html' %}
+
+
+    <!-- Bootstrap JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- Phase 16F - Leaflet JavaScript -->
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+
+
+    <!-- BloodLink Application JavaScript -->
+
+    <script
+      type="module"
+      src="{% static 'js/main.js' %}"
+    ></script>
+
+
+    {% block extra_js %}{% endblock %}
+
+
+    <!-- Global Toast Notification Container -->
+
+    <div
+      id="globalToastContainer"
+      class="bl-toast-container"
+      aria-live="polite"
+      aria-atomic="false"
+    ></div>
+
+
+    <!-- Global Integration JavaScript -->
+
+    <script
+      type="module"
+      src="{% static 'js/modules/integration.js' %}"
+    ></script>
+
+  </body>
+
+</html>

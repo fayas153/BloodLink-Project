@@ -1,0 +1,54 @@
+{% extends 'frontend/base.html' %}
+
+{% block title %}
+    {% block error_title %}Error{% endblock %} | BloodLink
+{% endblock %}
+
+{% block content %}
+
+<section class="bl-error-page">
+
+    <div class="bl-error-content">
+
+        <div class="bl-error-code">
+
+            {% block error_code %}{% endblock %}
+
+        </div>
+
+        <h1 class="h2 fw-bold mt-4">
+
+            {% block error_heading %}{% endblock %}
+
+        </h1>
+
+        <p class="text-secondary mt-3">
+
+            {% block error_description %}{% endblock %}
+
+        </p>
+
+        <div class="d-flex justify-content-center
+                    flex-wrap gap-3 mt-4">
+
+            <a href="{% url 'frontend:home' %}"
+               class="btn btn-danger">
+
+                Return Home
+
+            </a>
+
+            <a href="{% url 'frontend:login' %}"
+               class="btn btn-outline-secondary">
+
+                Sign In
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

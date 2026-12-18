@@ -1,0 +1,14 @@
+{% extends 'frontend/errors/base_error.html' %}
+
+{% block error_title %}Bad Request{% endblock %}
+
+{% block error_code %}400{% endblock %}
+
+{% block error_heading %}
+Invalid Request
+{% endblock %}
+
+{% block error_description %}
+The submitted request could not be processed.
+Please check your information and try again.
+{% endblock %}

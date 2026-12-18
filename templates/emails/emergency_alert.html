@@ -1,0 +1,67 @@
+{% extends "emails/base_email.html" %}
+
+{% block content %}
+
+<h2 style="color:#b91c1c;">
+    Emergency Blood Donation Alert
+</h2>
+
+<p>Hello,</p>
+
+<p>
+    An emergency blood request matching your registered
+    blood group has been identified near your location.
+</p>
+
+<div style="background:#fef2f2;padding:20px;
+            border-left:4px solid #b91c1c;">
+
+    <p>
+        <strong>Blood Group:</strong>
+        {{ blood_group }}
+    </p>
+
+    <p>
+        <strong>Blood Component:</strong>
+        {{ blood_component }}
+    </p>
+
+    <p>
+        <strong>Hospital:</strong>
+        {{ hospital_name }}
+    </p>
+
+    <p>
+        <strong>Required By:</strong>
+        {{ required_date|date:"d M Y, h:i A T" }}
+    </p>
+
+    <p>
+        <strong>Urgency:</strong>
+        {{ urgency }}
+    </p>
+
+</div>
+
+<p>
+    If you are willing to help, sign in to BloodLink
+    and review the request.
+</p>
+
+<p>
+    Your participation is voluntary and subject to
+    professional medical screening.
+</p>
+
+<p>
+    <a href="{{ frontend_url }}"
+       style="display:inline-block;background:#b91c1c;
+              color:#ffffff;padding:12px 24px;
+              text-decoration:none;border-radius:6px;">
+
+        Open BloodLink
+
+    </a>
+</p>
+
+{% endblock %}

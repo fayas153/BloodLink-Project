@@ -1,0 +1,137 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+
+{% block title %}
+My Donation History | BloodLink
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/donations.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="container donation-page py-5">
+
+    <h1>My Donation History</h1>
+
+    <p class="text-secondary">
+        Review your scheduled and verified donations.
+    </p>
+
+    <div id="donationMessage"
+         role="alert"
+         hidden></div>
+
+    <div id="donationLoading"
+         class="text-center py-4"
+         role="status">
+        <div class="spinner-border text-danger"></div>
+        <p>Loading your donation records...</p>
+    </div>
+
+    <div id="donationContent" hidden>
+
+        <article class="donation-panel mb-4">
+
+            <h2 class="h5">
+                Donation eligibility information
+            </h2>
+
+            <p id="eligibilityStatus"
+               class="fw-semibold">
+                Checking information...
+            </p>
+
+            <dl class="row">
+
+                <dt class="col-sm-6">
+                    Last recorded donation
+                </dt>
+
+                <dd id="lastDonationDate"
+                    class="col-sm-6">—</dd>
+
+                <dt class="col-sm-6">
+                    Estimated next eligible date
+                </dt>
+
+                <dd id="nextEligibleDate"
+                    class="col-sm-6">—</dd>
+
+                <dt class="col-sm-6">
+                    Recorded availability
+                </dt>
+
+                <dd id="donorAvailability"
+                    class="col-sm-6">—</dd>
+
+            </dl>
+
+            <ul id="eligibilityReasons"></ul>
+
+            <div class="alert alert-warning mb-0">
+                This information is advisory and does not
+                provide medical clearance. Final donor
+                eligibility must be confirmed by qualified
+                healthcare professionals.
+            </div>
+
+        </article>
+
+        <div class="donation-stats mb-4">
+
+            <article class="donation-stat">
+                <span>Total donations</span>
+                <strong id="totalDonations">—</strong>
+            </article>
+
+            <article class="donation-stat">
+                <span>Completed</span>
+                <strong id="completedDonations">—</strong>
+            </article>
+
+            <article class="donation-stat">
+                <span>Verified units</span>
+                <strong id="verifiedUnits">—</strong>
+            </article>
+
+        </div>
+
+        <article class="donation-panel">
+
+            <h2 class="h5 mb-3">
+                Donation records
+            </h2>
+
+            <div id="historyRecords"
+                 class="donation-history-list"></div>
+
+            <div id="donationEmpty"
+                 class="donation-empty"
+                 hidden>
+                <i class="bi bi-heart"></i>
+                <h3>No donations recorded yet</h3>
+                <p>
+                    Your institutional donation records
+                    will appear here.
+                </p>
+            </div>
+
+            <div id="donationPagination"
+                 class="donation-pagination"></div>
+
+        </article>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script type="module"
+        src="{% static 'js/modules/donation-history.js' %}">
+</script>
+{% endblock %}

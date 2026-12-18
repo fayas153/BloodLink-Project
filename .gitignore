@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+env/
+venv/
+.venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Databases and backups
+db.sqlite3
+db.sqlite3-journal
+backups/
+*.sql
+*.sql.gz
+*.dump
+*.bak
+
+# Django generated files
+media/
+staticfiles/
+test_media/
+e2e_media/
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+playwright-artifacts/
+playwright-report/
+test-results/
+browser_tests/.auth/
+
+# Logs
+logs/
+*.log
+
+# Editors
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Other
+node_modules/
+*.zip

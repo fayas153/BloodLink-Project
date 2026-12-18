@@ -1,0 +1,167 @@
+
+.inventory-workspace {
+    max-width: 1450px;
+    min-height: 75vh;
+}
+
+.inventory-header {
+    background: linear-gradient(125deg, #be123c, #881337);
+    color: white;
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 24px;
+}
+
+.inventory-header h1 {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 750;
+}
+
+.inventory-header p {
+    color: #ffe4e6;
+}
+
+.inventory-header a {
+    color: white;
+    text-decoration: none;
+    font-size: .9rem;
+}
+
+.inventory-panel,
+.inventory-stat {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.inventory-stat {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.inventory-stat i {
+    font-size: 1.5rem;
+}
+
+.inventory-stat span {
+    color: #64748b;
+    font-size: .85rem;
+}
+
+.inventory-stat strong {
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    color: #172033;
+    line-height: 1.2;
+}
+
+.inventory-chart {
+    position: relative;
+    height: 270px;
+    width: 100%;
+}
+
+.inventory-panel .form-label {
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.inventory-table th {
+    background: #f8fafc;
+    font-size: .85rem;
+    color: #475569;
+    white-space: nowrap;
+}
+
+.inventory-table td {
+    font-size: .9rem;
+    vertical-align: middle;
+}
+
+.inventory-table .btn {
+    white-space: nowrap;
+}
+
+.inventory-group {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 44px;
+    min-height: 38px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: #fff1f2;
+    color: #be123c;
+    font-weight: 800;
+}
+
+.inventory-empty {
+    padding: 35px 16px;
+    text-align: center;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    color: #64748b;
+}
+
+.stock-results {
+    display: grid;
+    gap: 14px;
+}
+
+.stock-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    padding: 18px;
+    overflow-wrap: anywhere;
+}
+
+.stock-card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.stock-card .stock-units {
+    color: #15803d;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.stock-card .stock-location {
+    font-size: .85rem;
+    color: #64748b;
+}
+
+.inventory-workspace [hidden],
+#protectedContent[hidden],
+#pageLoading[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 767px) {
+
+    .inventory-header {
+        padding: 20px;
+    }
+
+    .inventory-panel,
+    .inventory-stat {
+        padding: 15px;
+    }
+
+    .inventory-chart {
+        height: 230px;
+    }
+
+    .inventory-table {
+        min-width: 760px;
+    }
+
+    .stock-card {
+        padding: 14px;
+    }
+
+}

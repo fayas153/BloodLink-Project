@@ -1,0 +1,362 @@
+
+{% extends 'frontend/base.html' %}
+{% load static %}
+
+{% block title %}
+Smart Donor Matching | BloodLink
+{% endblock %}
+
+{% block page_name %}donor-matching{% endblock %}
+
+{% block content %}
+
+<div id="pageLoading" class="text-center py-5">
+
+    <div class="spinner-border text-danger"
+         role="status"></div>
+
+    <p class="mt-3">Loading smart matching...</p>
+
+</div>
+
+<div id="protectedContent" hidden>
+
+    <section class="matching-workspace container py-4">
+
+        <header class="matching-header">
+
+            <a href="{% url 'frontend:dashboard' %}"
+               class="text-white">
+
+                <i class="bi bi-arrow-left"></i>
+                Back to Dashboard
+
+            </a>
+
+            <h1 class="mt-3">Smart Donor Matching</h1>
+
+            <p class="mb-0">
+                Discover verified and available donors
+                using location-based matching and AI-assisted
+                coordination.
+            </p>
+
+        </header>
+
+        <div id="matchingMessage"
+             role="alert"
+             hidden></div>
+
+        <div id="matchingAccessDenied"
+             class="alert alert-warning"
+             hidden>
+
+            Your account is not authorized for this
+            donor matching operation.
+
+        </div>
+
+        <div id="matchingWorkspace" hidden>
+
+            <div id="matchingRequestContext"
+                 class="matching-panel mb-3"
+                 hidden></div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-5">
+
+                    <section class="matching-panel">
+
+                        <h2 class="fs-5 mb-3">
+                            Search Preferences
+                        </h2>
+
+                        <form id="matchingForm">
+
+                            <div id="matchingHospitalSection"
+                                 class="mb-3"
+                                 hidden>
+
+                                <label for="matchingHospital"
+                                       class="form-label">
+
+                                    Reference Hospital
+
+                                </label>
+
+                                <select id="matchingHospital"
+                                        name="hospital_uuid"
+                                        class="form-select">
+
+                                    <option value="">
+                                        Select verified hospital
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label for="matchingBloodGroup"
+                                       class="form-label">
+
+                                    Blood Group
+
+                                </label>
+
+                                <select id="matchingBloodGroup"
+                                        name="blood_group"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">Select group</option>
+                                    <option>A+</option>
+                                    <option>A-</option>
+                                    <option>B+</option>
+                                    <option>B-</option>
+                                    <option>AB+</option>
+                                    <option>AB-</option>
+                                    <option>O+</option>
+                                    <option>O-</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <div class="d-flex justify-content-between">
+
+                                    <label for="matchingRadius"
+                                           class="form-label">
+
+                                        Search Radius
+
+                                    </label>
+
+                                    <strong id="matchingRadiusValue">
+                                        10 km
+                                    </strong>
+
+                                </div>
+
+                                <input id="matchingRadius"
+                                       name="radius_km"
+                                       type="range"
+                                       min="1"
+                                       max="50"
+                                       value="10"
+                                       class="form-range">
+
+                            </div>
+
+                            <div id="matchingLocationFilters">
+
+                                <div class="mb-3">
+
+                                    <label for="matchingCity"
+                                           class="form-label">
+
+                                        City
+
+                                    </label>
+
+                                    <input id="matchingCity"
+                                           name="city"
+                                           maxlength="100"
+                                           class="form-control"
+                                           placeholder="Optional">
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="matchingDistrict"
+                                           class="form-label">
+
+                                        District
+
+                                    </label>
+
+                                    <input id="matchingDistrict"
+                                           name="district"
+                                           maxlength="100"
+                                           class="form-control"
+                                           placeholder="Optional">
+
+                                </div>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label for="matchingLimit"
+                                       class="form-label">
+
+                                    Maximum Results
+
+                                </label>
+
+                                <select id="matchingLimit"
+                                        name="limit"
+                                        class="form-select">
+
+                                    <option value="5">5 donors</option>
+                                    <option value="10">10 donors</option>
+                                    <option value="20" selected>
+                                        20 donors
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div id="matchingAISection"
+                                 class="form-check mb-3"
+                                 hidden>
+
+                                <input id="matchingUseAI"
+                                       type="checkbox"
+                                       class="form-check-input"
+                                       checked>
+
+                                <label for="matchingUseAI"
+                                       class="form-check-label">
+
+                                    Enable Gemini AI prioritization
+
+                                </label>
+
+                            </div>
+
+                            <button id="matchingSearchButton"
+                                    type="submit"
+                                    class="btn btn-danger w-100">
+
+                                <i class="bi bi-search me-2"></i>
+                                Find Matching Donors
+
+                            </button>
+
+                            <button id="matchingResetButton"
+                                    type="button"
+                                    class="btn btn-outline-secondary w-100 mt-2">
+
+                                Reset Preferences
+
+                            </button>
+
+                        </form>
+
+                    </section>
+
+                    <section class="matching-panel mt-3">
+
+                        <h2 class="fs-5">Search Area</h2>
+
+                        <div id="matchingMap"></div>
+
+                        <p id="matchingMapNotice"
+                           class="small text-secondary mt-2 mb-0">
+
+                            Individual donor locations are not displayed.
+                            Search origin appears only when authorized
+                            coordinates are available.
+
+                        </p>
+
+                    </section>
+
+                </div>
+
+                <div class="col-lg-7">
+
+                    <section class="matching-panel">
+
+                        <div class="d-flex justify-content-between
+                                    align-items-center flex-wrap gap-2">
+
+                            <h2 class="fs-5 mb-0">
+                                Matching Donors
+                            </h2>
+
+                            <span id="matchingCount"
+                                  class="text-secondary"
+                                  aria-live="polite">
+
+                                0 results
+
+                            </span>
+
+                        </div>
+
+                        <div id="matchingSource"
+                             class="matching-source mt-3"
+                             hidden></div>
+
+                        <div id="matchingLoading"
+                             class="text-center py-5"
+                             hidden>
+
+                            <div class="spinner-border text-danger"
+                                 role="status"></div>
+
+                            <p class="mt-3 mb-0">
+                                Finding matching donors...
+                            </p>
+
+                        </div>
+
+                        <div id="matchingResults"
+                             class="matching-results mt-3"
+                             aria-live="polite">
+
+                            <p class="text-secondary">
+                                Choose your preferences to begin.
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                    <section id="coordinationSection"
+                             class="matching-panel mt-3"
+                             hidden>
+
+                        <h2 class="fs-5">
+                            Coordination Plan
+                        </h2>
+
+                        <ol id="coordinationSteps"
+                            class="coordination-steps"></ol>
+
+                    </section>
+
+                    <div class="alert alert-info mt-3">
+
+                        <strong>Medical verification required</strong>
+
+                        <p class="small mb-0 mt-1">
+
+                            Matching and AI recommendations support
+                            coordination only. Healthcare professionals
+                            must confirm donor eligibility, compatibility
+                            and blood release.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

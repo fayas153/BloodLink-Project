@@ -1,0 +1,397 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+
+{% block title %}
+My Reports | BloodLink
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/communications.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="container communication-page py-5">
+
+    <div class="communication-heading mb-4">
+
+        <div>
+
+            <p class="text-danger fw-semibold mb-1">
+                BLOODLINK SAFETY CENTER
+            </p>
+
+            <h1>My Reports</h1>
+
+            <p class="text-secondary">
+                Submit concerns and track their review status.
+            </p>
+
+        </div>
+
+        <button id="openReportForm"
+                type="button"
+                class="btn btn-danger"
+                hidden>
+
+            <i class="bi bi-flag"></i>
+
+            Submit a report
+
+        </button>
+
+    </div>
+
+    <div id="communicationMessage"
+         role="alert"
+         hidden></div>
+
+    <div id="communicationLoading"
+         class="text-center py-5"
+         role="status">
+
+        <div class="spinner-border text-danger"></div>
+
+        <p>Loading reports...</p>
+
+    </div>
+
+    <div id="communicationContent" hidden>
+
+        <div class="alert alert-light border">
+
+            <strong>Report responsibly.</strong>
+
+            Submit accurate information relevant to
+            BloodLink. Do not include passwords,
+            medical records or unnecessary personal data.
+
+        </div>
+
+        <article class="communication-panel">
+
+            <form id="reportFilters"
+                  class="row g-3 mb-4">
+
+                <div class="col-md-8">
+
+                    <label for="reportStatusFilter"
+                           class="form-label">
+                        Report status
+                    </label>
+
+                    <select id="reportStatusFilter"
+                            class="form-select"></select>
+
+                </div>
+
+                <div class="col-md-4 d-flex align-items-end">
+
+                    <button class="btn btn-danger w-100"
+                            type="submit">
+                        Apply filter
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div id="reportRecords"
+                 class="communication-list"></div>
+
+            <div id="communicationEmpty"
+                 class="communication-empty"
+                 hidden>
+
+                <i class="bi bi-clipboard-check"></i>
+
+                <h2 class="h5 mt-3">
+                    No reports found
+                </h2>
+
+                <p>
+                    Submitted reports will appear here.
+                </p>
+
+            </div>
+
+            <div id="communicationPagination"
+                 class="communication-pagination"></div>
+
+        </article>
+
+    </div>
+
+    <!-- Report submission modal -->
+
+    <div id="reportFormModal"
+         class="modal fade"
+         tabindex="-1"
+         aria-labelledby="reportFormTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+            <form id="reportForm"
+                  class="modal-content">
+
+                <div class="modal-header">
+
+                    <h2 id="reportFormTitle"
+                        class="modal-title h5">
+                        Submit a report
+                    </h2>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div id="reportFormError"
+                         class="alert alert-danger"
+                         role="alert"
+                         hidden></div>
+
+                    <div class="mb-3">
+
+                        <label for="reportTitle"
+                               class="form-label">
+                            Report title
+                        </label>
+
+                        <input id="reportTitle"
+                               class="form-control"
+                               minlength="5"
+                               maxlength="200"
+                               required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="reportDescription"
+                               class="form-label">
+                            Description
+                        </label>
+
+                        <textarea id="reportDescription"
+                                  class="form-control"
+                                  rows="5"
+                                  minlength="10"
+                                  maxlength="2000"
+                                  required></textarea>
+
+                        <div id="reportCharacterCount"
+                             class="form-text">
+                            0 / 2000 characters
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="reportType"
+                               class="form-label">
+                            Report association
+                        </label>
+
+                        <select id="reportType"
+                                class="form-select">
+
+                            <option value="general">
+                                General report
+                            </option>
+
+                            <option value="request">
+                                Blood request report
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div id="reportRequestFields" hidden>
+
+                        <label for="reportRequestUuid"
+                               class="form-label">
+                            Blood request UUID
+                        </label>
+
+                        <div class="input-group mb-2">
+
+                            <input id="reportRequestUuid"
+                                   class="form-control"
+                                   autocomplete="off">
+
+                            <button id="validateReportRequest"
+                                    class="btn btn-outline-danger"
+                                    type="button">
+                                Load request
+                            </button>
+
+                        </div>
+
+                        <p id="reportRequestInfo"
+                           class="small text-secondary"></p>
+
+                        <label for="reportedParticipant"
+                               class="form-label">
+                            Reported participant (optional)
+                        </label>
+
+                        <select id="reportedParticipant"
+                                class="form-select">
+
+                            <option value="">
+                                Report request without
+                                targeting a participant
+                            </option>
+
+                        </select>
+
+                        <p class="form-text">
+                            Only participants explicitly
+                            authorized by the API can be selected.
+                        </p>
+
+                    </div>
+
+                    <div class="form-check mt-3">
+
+                        <input id="reportConfirmation"
+                               class="form-check-input"
+                               type="checkbox"
+                               required>
+
+                        <label for="reportConfirmation"
+                               class="form-check-label">
+
+                            I confirm that this report
+                            contains accurate information
+                            to the best of my knowledge.
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                    <button id="submitReport"
+                            type="submit"
+                            class="btn btn-danger">
+                        Submit report
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Report detail modal -->
+
+    <div id="reportDetailModal"
+         class="modal fade"
+         tabindex="-1"
+         aria-labelledby="reportDetailTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-lg">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h2 id="reportDetailTitle"
+                        class="modal-title h5">
+                        Report details
+                    </h2>
+
+                    <button class="btn-close"
+                            type="button"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div id="reportDetailStatus"
+                         class="mb-3"></div>
+
+                    <p id="reportDetailDescription"
+                       class="communication-description"></p>
+
+                    <dl class="row">
+
+                        <dt class="col-sm-5">
+                            Submitted
+                        </dt>
+
+                        <dd id="reportSubmittedDate"
+                            class="col-sm-7"></dd>
+
+                        <dt class="col-sm-5">
+                            Reviewed
+                        </dt>
+
+                        <dd id="reportReviewedDate"
+                            class="col-sm-7"></dd>
+
+                    </dl>
+
+                    <h3 class="h6">
+                        Review progress
+                    </h3>
+
+                    <div id="reportTimeline"
+                         class="report-timeline"></div>
+
+                    <a id="reportLinkedRequest"
+                       class="btn btn-outline-danger mt-3"
+                       hidden>
+                        View associated request
+                    </a>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button class="btn btn-secondary"
+                            type="button"
+                            data-bs-dismiss="modal">
+                        Close
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script type="module"
+        src="{% static 'js/modules/reports.js' %}">
+</script>
+{% endblock %}

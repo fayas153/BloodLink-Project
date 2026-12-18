@@ -1,0 +1,716 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+
+{% block title %}
+Administration | BloodLink
+{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/administration.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<section class="container-fluid admin-page py-4">
+
+    <div id="adminLoading"
+         class="text-center py-5"
+         role="status">
+
+        <div class="spinner-border text-danger"></div>
+
+        <p class="mt-3">
+            Verifying administrator access...
+        </p>
+
+    </div>
+
+    <div id="adminMessage"
+         role="alert"
+         hidden></div>
+
+    <div id="adminAccessDenied"
+         class="text-center py-5"
+         hidden>
+
+        <i class="bi bi-shield-lock display-3 text-danger"></i>
+
+        <h1 class="h3 mt-3">Access denied</h1>
+
+        <p>
+            This area is restricted to authorized administrators.
+        </p>
+
+        <a href="{% url 'frontend:home' %}"
+           class="btn btn-outline-danger">
+
+            Return home
+
+        </a>
+
+    </div>
+
+    <div id="adminWorkspace" hidden>
+
+        <div class="admin-heading mb-4">
+
+            <div>
+
+                <p class="text-danger fw-semibold mb-1">
+                    BLOODLINK ADMINISTRATION
+                </p>
+
+                <h1>Administration Center</h1>
+
+                <p class="text-secondary mb-0">
+                    Manage accounts, reports and platform analytics.
+                </p>
+
+            </div>
+
+            <span class="badge text-bg-dark">
+                <i class="bi bi-shield-check"></i>
+                Administrator
+            </span>
+
+        </div>
+
+        <div class="admin-layout">
+
+            <aside class="admin-sidebar">
+
+                <nav aria-label="Administration navigation">
+
+                    <button type="button"
+                            class="admin-nav-link active"
+                            data-admin-section="overview">
+
+                        <i class="bi bi-speedometer2"></i>
+                        Overview
+
+                    </button>
+
+                    <button type="button"
+                            class="admin-nav-link"
+                            data-admin-section="users">
+
+                        <i class="bi bi-people"></i>
+                        User Management
+
+                    </button>
+
+                    <button type="button"
+                            class="admin-nav-link"
+                            data-admin-section="reports">
+
+                        <i class="bi bi-flag"></i>
+                        Reports
+
+                    </button>
+
+                    <button type="button"
+                            class="admin-nav-link"
+                            data-admin-section="audit">
+
+                        <i class="bi bi-journal-text"></i>
+                        Audit Logs
+
+                    </button>
+
+                </nav>
+
+            </aside>
+
+            <main class="admin-content">
+
+                <div id="adminSectionLoading"
+                     class="text-center py-4"
+                     role="status"
+                     hidden>
+
+                    <div class="spinner-border text-danger"></div>
+
+                    <p>Loading records...</p>
+
+                </div>
+
+                <!-- Dashboard analytics -->
+
+                <section id="adminOverview">
+
+                    <div class="admin-panel mb-4">
+
+                        <h2 class="h5 mb-3">
+                            Analytics filters
+                        </h2>
+
+                        <form id="analyticsFilters"
+                              class="row g-3">
+
+                            <div class="col-md-4">
+
+                                <label for="analyticsStart"
+                                       class="form-label">
+                                    Start date
+                                </label>
+
+                                <input type="date"
+                                       id="analyticsStart"
+                                       class="form-control">
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label for="analyticsEnd"
+                                       class="form-label">
+                                    End date
+                                </label>
+
+                                <input type="date"
+                                       id="analyticsEnd"
+                                       class="form-control">
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label for="analyticsGroup"
+                                       class="form-label">
+                                    Blood group
+                                </label>
+
+                                <select id="analyticsGroup"
+                                        class="form-select">
+
+                                    <option value="">All groups</option>
+                                    <option>A+</option>
+                                    <option>A-</option>
+                                    <option>B+</option>
+                                    <option>B-</option>
+                                    <option>AB+</option>
+                                    <option>AB-</option>
+                                    <option>O+</option>
+                                    <option>O-</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label for="analyticsRole"
+                                       class="form-label">
+                                    Role
+                                </label>
+
+                                <select id="analyticsRole"
+                                        class="form-select"></select>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label for="analyticsCity"
+                                       class="form-label">
+                                    City
+                                </label>
+
+                                <input id="analyticsCity"
+                                       class="form-control"
+                                       maxlength="100">
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label for="analyticsDistrict"
+                                       class="form-label">
+                                    District
+                                </label>
+
+                                <input id="analyticsDistrict"
+                                       class="form-control"
+                                       maxlength="100">
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label for="analyticsMonths"
+                                       class="form-label">
+                                    Monthly activity period
+                                </label>
+
+                                <select id="analyticsMonths"
+                                        class="form-select">
+
+                                    <option value="3">3 months</option>
+
+                                    <option value="6" selected>
+                                        6 months
+                                    </option>
+
+                                    <option value="12">12 months</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-8 d-flex
+                                        align-items-end gap-2">
+
+                                <button type="submit"
+                                        class="btn btn-danger">
+
+                                    Apply filters
+
+                                </button>
+
+                                <button type="reset"
+                                        class="btn btn-outline-secondary">
+
+                                    Reset
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                    <div id="adminStatistics"
+                         class="admin-stat-grid mb-4"></div>
+
+                    <p id="analyticsGeneratedAt"
+                       class="small text-secondary"></p>
+
+                    <div id="adminCharts"
+                         class="admin-chart-grid"></div>
+
+                </section>
+
+                <!-- User management -->
+
+                <section id="adminUsers" hidden>
+
+                    <div class="admin-panel">
+
+                        <h2 class="h4 mb-3">
+                            User Management
+                        </h2>
+
+                        <form id="userFilters"
+                              class="row g-3 mb-4">
+
+                            <div class="col-md-6">
+
+                                <label for="userSearch"
+                                       class="form-label">
+                                    Search accounts
+                                </label>
+
+                                <input id="userSearch"
+                                       class="form-control"
+                                       placeholder="Username, email or name">
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label for="userRole"
+                                       class="form-label">
+                                    Role
+                                </label>
+
+                                <select id="userRole"
+                                        class="form-select"></select>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label for="userVerified"
+                                       class="form-label">
+                                    Verification
+                                </label>
+
+                                <select id="userVerified"
+                                        class="form-select">
+
+                                    <option value="">All accounts</option>
+                                    <option value="true">Verified</option>
+                                    <option value="false">Unverified</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label for="userActive"
+                                       class="form-label">
+                                    Account status
+                                </label>
+
+                                <select id="userActive"
+                                        class="form-select">
+
+                                    <option value="">All statuses</option>
+                                    <option value="true">Active</option>
+                                    <option value="false">Inactive</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-4 d-flex align-items-end">
+
+                                <button type="submit"
+                                        class="btn btn-danger w-100">
+
+                                    Search
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                        <div class="table-responsive">
+
+                            <table class="table align-middle">
+
+                                <thead>
+
+                                    <tr>
+                                        <th>Username</th>
+                                        <th>Role</th>
+                                        <th>Verification</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="adminUserRecords"></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Report management -->
+
+                <section id="adminReports" hidden>
+
+                    <div class="admin-panel">
+
+                        <h2 class="h4 mb-3">
+                            Report Management
+                        </h2>
+
+                        <form id="adminReportFilters"
+                              class="row g-3 mb-4">
+
+                            <div class="col-md-5">
+
+                                <label for="adminReportSearch"
+                                       class="form-label">
+                                    Search reports
+                                </label>
+
+                                <input id="adminReportSearch"
+                                       class="form-control">
+
+                            </div>
+
+                            <div class="col-md-5">
+
+                                <label for="adminReportStatus"
+                                       class="form-label">
+                                    Report status
+                                </label>
+
+                                <select id="adminReportStatus"
+                                        class="form-select"></select>
+
+                            </div>
+
+                            <div class="col-md-2 d-flex align-items-end">
+
+                                <button type="submit"
+                                        class="btn btn-danger w-100">
+
+                                    Apply
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                        <div id="adminReportRecords"
+                             class="admin-record-list"></div>
+
+                    </div>
+
+                </section>
+
+                <!-- Audit logs -->
+
+                <section id="adminAudit" hidden>
+
+                    <div class="admin-panel">
+
+                        <h2 class="h4">
+                            Administrative Audit Logs
+                        </h2>
+
+                        <p class="text-secondary">
+
+                            Read-only history of administrative actions.
+
+                        </p>
+
+                        <form id="auditFilters"
+                              class="row g-3 mb-4">
+
+                            <div class="col-md-8">
+
+                                <label for="auditAction"
+                                       class="form-label">
+                                    Action
+                                </label>
+
+                                <select id="auditAction"
+                                        class="form-select">
+
+                                    <option value="">All actions</option>
+
+                                    <option>Account Verification</option>
+
+                                    <option>Account Status</option>
+
+                                    <option>Report Review</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-4 d-flex align-items-end">
+
+                                <button type="submit"
+                                        class="btn btn-danger w-100">
+
+                                    Apply filter
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                        <div class="table-responsive">
+
+                            <table class="table align-middle">
+
+                                <thead>
+
+                                    <tr>
+                                        <th>Action</th>
+                                        <th>Target</th>
+                                        <th>Date</th>
+                                        <th>Details</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="adminAuditRecords"></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <div id="adminEmpty"
+                     class="admin-empty"
+                     hidden>
+
+                    <i class="bi bi-inbox display-5"></i>
+
+                    <h3 class="h5 mt-3">
+                        No records found
+                    </h3>
+
+                    <p>Try changing your filters.</p>
+
+                </div>
+
+                <div id="adminPagination"
+                     class="admin-pagination"></div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- Administrative detail modal -->
+
+    <div class="modal fade"
+         id="adminDetailModal"
+         tabindex="-1"
+         aria-labelledby="adminDetailTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h2 id="adminDetailTitle"
+                        class="modal-title h5">
+                        Record details
+                    </h2>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+
+                </div>
+
+                <div class="modal-body"
+                     id="adminDetailBody"></div>
+
+                <div class="modal-footer"
+                     id="adminDetailActions"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Administrative confirmation modal -->
+
+    <div class="modal fade"
+         id="adminConfirmModal"
+         tabindex="-1"
+         aria-labelledby="adminConfirmTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <form id="adminActionForm"
+                  class="modal-content">
+
+                <div class="modal-header">
+
+                    <h2 id="adminConfirmTitle"
+                        class="modal-title h5">
+                        Confirm administrative action
+                    </h2>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <p id="adminConfirmDescription"></p>
+
+                    <div id="adminActionError"
+                         class="alert alert-danger"
+                         role="alert"
+                         hidden></div>
+
+                    <div id="adminRemarksFields" hidden>
+
+                        <label for="adminRemarks"
+                               class="form-label">
+
+                            Administrative remarks
+
+                        </label>
+
+                        <textarea id="adminRemarks"
+                                  class="form-control"
+                                  rows="4"
+                                  minlength="5"
+                                  maxlength="1000"></textarea>
+
+                    </div>
+
+                    <div class="form-check mt-3">
+
+                        <input type="checkbox"
+                               id="adminActionConfirmation"
+                               class="form-check-input"
+                               required>
+
+                        <label for="adminActionConfirmation"
+                               class="form-check-label">
+
+                            I confirm this administrative action.
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+
+                        Cancel
+
+                    </button>
+
+                    <button id="adminConfirmAction"
+                            type="submit"
+                            class="btn btn-danger">
+
+                        Confirm action
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+<script type="module"
+        src="{% static 'js/modules/administration.js' %}">
+</script>
+
+{% endblock %}
